@@ -1,0 +1,659 @@
+{
+  "title": "MM membership: how it all works",
+  "source": "https://claude.ai/artifact/1Ue1kN7mDCwyC7mgFnBz3T",
+  "meta": {
+    "order": [
+      "e17",
+      "e18",
+      "e19",
+      "e20",
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8",
+      "e9",
+      "e10",
+      "e11",
+      "e12",
+      "e13",
+      "e14",
+      "e15",
+      "e16",
+      "e21",
+      "e22",
+      "e23",
+      "e24",
+      "e25",
+      "e26",
+      "e27",
+      "e28",
+      "e29",
+      "e30",
+      "e31",
+      "e32",
+      "e33",
+      "e34",
+      "e35",
+      "e36",
+      "e37",
+      "e38",
+      "e39",
+      "e40",
+      "e41",
+      "e42",
+      "e43",
+      "e44",
+      "e45",
+      "e46",
+      "e47",
+      "e48",
+      "e49",
+      "e50",
+      "e51",
+      "e52",
+      "e53",
+      "e54",
+      "e55",
+      "e56",
+      "e57",
+      "e58",
+      "e59",
+      "e60",
+      "e61"
+    ],
+    "title": "MM membership: how it all works",
+    "v": 1
+  },
+  "elements": {
+    "e17": {
+      "h": 216,
+      "text": "Public: what anyone sees",
+      "type": "container",
+      "w": 1604,
+      "x": -24,
+      "y": 112
+    },
+    "e18": {
+      "h": 216,
+      "text": "beehiiv: payments, community, emails",
+      "type": "container",
+      "w": 1604,
+      "x": -24,
+      "y": 388
+    },
+    "e19": {
+      "h": 216,
+      "text": "MM website: one member login",
+      "type": "container",
+      "w": 1604,
+      "x": -24,
+      "y": 664
+    },
+    "e20": {
+      "h": 216,
+      "text": "Other tools and the team",
+      "type": "container",
+      "w": 1604,
+      "x": -24,
+      "y": 940
+    },
+    "e1": {
+      "size": "title",
+      "text": "MM membership: how it all works",
+      "type": "text",
+      "x": 0,
+      "y": -220
+    },
+    "e2": {
+      "text": "Two tiers, one login. People find MM for free, join for $20 through beehiiv, and use the members area on the MM website. Inner Circle members apply, have a call, pay $4,950 a year, and unlock extra channels, live calls and in-person meetups.",
+      "type": "text",
+      "wrap": 940,
+      "x": 0,
+      "y": -130
+    },
+    "e3": {
+      "size": "small",
+      "text": "Who can use it",
+      "type": "text",
+      "x": 1060,
+      "y": -170
+    },
+    "e4": {
+      "color": "white",
+      "h": 40,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Free",
+      "type": "shape",
+      "w": 150,
+      "x": 1060,
+      "y": -138
+    },
+    "e5": {
+      "color": "blue",
+      "h": 40,
+      "kind": "rounded",
+      "size": "small",
+      "text": "$20 member",
+      "type": "shape",
+      "w": 150,
+      "x": 1230,
+      "y": -138
+    },
+    "e6": {
+      "color": "peach",
+      "h": 40,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Inner Circle",
+      "type": "shape",
+      "w": 150,
+      "x": 1400,
+      "y": -138
+    },
+    "e7": {
+      "size": "large",
+      "text": "1 · Discover",
+      "type": "text",
+      "x": 0,
+      "y": 0
+    },
+    "e8": {
+      "size": "small",
+      "text": "Free",
+      "type": "text",
+      "x": 0,
+      "y": 46
+    },
+    "e9": {
+      "size": "large",
+      "text": "2 · Join",
+      "type": "text",
+      "x": 324,
+      "y": 0
+    },
+    "e10": {
+      "size": "small",
+      "text": "$20 a month",
+      "type": "text",
+      "x": 324,
+      "y": 46
+    },
+    "e11": {
+      "size": "large",
+      "text": "3 · Member life",
+      "type": "text",
+      "x": 648,
+      "y": 0
+    },
+    "e12": {
+      "size": "small",
+      "text": "Weekly, monthly, always on",
+      "type": "text",
+      "x": 648,
+      "y": 46
+    },
+    "e13": {
+      "size": "large",
+      "text": "4 · Apply",
+      "type": "text",
+      "x": 972,
+      "y": 0
+    },
+    "e14": {
+      "size": "small",
+      "text": "Inner Circle, by application",
+      "type": "text",
+      "x": 972,
+      "y": 46
+    },
+    "e15": {
+      "size": "large",
+      "text": "5 · Inner Circle",
+      "type": "text",
+      "x": 1296,
+      "y": 0
+    },
+    "e16": {
+      "size": "small",
+      "text": "$4,950 a year",
+      "type": "text",
+      "x": 1296,
+      "y": 46
+    },
+    "e21": {
+      "color": "white",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "YouTube and Instagram episodes",
+      "type": "shape",
+      "w": 260,
+      "x": 0,
+      "y": 136
+    },
+    "e22": {
+      "color": "white",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "The Minute, free newsletter",
+      "type": "shape",
+      "w": 260,
+      "x": 0,
+      "y": 196
+    },
+    "e23": {
+      "color": "white",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Ads, partners, referrals",
+      "type": "shape",
+      "w": 260,
+      "x": 0,
+      "y": 256
+    },
+    "e24": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Join page: $20 a month",
+      "type": "shape",
+      "w": 260,
+      "x": 324,
+      "y": 136
+    },
+    "e25": {
+      "color": "white",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Public release, 2 days later",
+      "type": "shape",
+      "w": 260,
+      "x": 648,
+      "y": 136
+    },
+    "e26": {
+      "color": "white",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Inner Circle page: Apply",
+      "type": "shape",
+      "w": 260,
+      "x": 972,
+      "y": 136
+    },
+    "e27": {
+      "color": "white",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Free subscriber, The Minute",
+      "type": "shape",
+      "w": 260,
+      "x": 0,
+      "y": 412
+    },
+    "e28": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Stripe checkout, $20 tier",
+      "type": "shape",
+      "w": 260,
+      "x": 324,
+      "y": 412
+    },
+    "e29": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Welcome emails",
+      "type": "shape",
+      "w": 260,
+      "x": 324,
+      "y": 472
+    },
+    "e30": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Tagged: member",
+      "type": "shape",
+      "w": 260,
+      "x": 324,
+      "y": 532
+    },
+    "e31": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Member channels",
+      "type": "shape",
+      "w": 260,
+      "x": 648,
+      "y": 412
+    },
+    "e32": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "New video emails",
+      "type": "shape",
+      "w": 260,
+      "x": 648,
+      "y": 472
+    },
+    "e33": {
+      "color": "white",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Sponsor slots in emails",
+      "type": "shape",
+      "w": 260,
+      "x": 648,
+      "y": 532
+    },
+    "e34": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Locked IC channels: Apply",
+      "type": "shape",
+      "w": 260,
+      "x": 972,
+      "y": 412
+    },
+    "e35": {
+      "color": "peach",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Application saved",
+      "type": "shape",
+      "w": 260,
+      "x": 972,
+      "y": 472
+    },
+    "e36": {
+      "color": "peach",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Payment link, $4,950",
+      "type": "shape",
+      "w": 260,
+      "x": 1296,
+      "y": 412
+    },
+    "e37": {
+      "color": "peach",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Tagged: IC, channels unlock",
+      "type": "shape",
+      "w": 260,
+      "x": 1296,
+      "y": 472
+    },
+    "e38": {
+      "color": "white",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Free tools, limited",
+      "type": "shape",
+      "w": 260,
+      "x": 0,
+      "y": 688
+    },
+    "e39": {
+      "color": "white",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Free guides",
+      "type": "shape",
+      "w": 260,
+      "x": 0,
+      "y": 748
+    },
+    "e40": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Account and login",
+      "type": "shape",
+      "w": 260,
+      "x": 324,
+      "y": 688
+    },
+    "e41": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Full tools: audit, tax days",
+      "type": "shape",
+      "w": 260,
+      "x": 648,
+      "y": 688
+    },
+    "e42": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Early episodes",
+      "type": "shape",
+      "w": 260,
+      "x": 648,
+      "y": 748
+    },
+    "e43": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Unplugged",
+      "type": "shape",
+      "w": 260,
+      "x": 648,
+      "y": 808
+    },
+    "e44": {
+      "color": "peach",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "IC application form",
+      "type": "shape",
+      "w": 260,
+      "x": 972,
+      "y": 688
+    },
+    "e45": {
+      "color": "peach",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "IC call replays",
+      "type": "shape",
+      "w": 260,
+      "x": 1296,
+      "y": 688
+    },
+    "e46": {
+      "color": "peach",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Partner pricing: S&P, CCK",
+      "type": "shape",
+      "w": 260,
+      "x": 1296,
+      "y": 748
+    },
+    "e47": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "YouTube unlisted: early eps",
+      "type": "shape",
+      "w": 260,
+      "x": 648,
+      "y": 964
+    },
+    "e48": {
+      "color": "blue",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Vimeo private: Unplugged",
+      "type": "shape",
+      "w": 260,
+      "x": 648,
+      "y": 1024
+    },
+    "e49": {
+      "color": "peach",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Team review and call",
+      "type": "shape",
+      "w": 260,
+      "x": 972,
+      "y": 964
+    },
+    "e50": {
+      "color": "peach",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Zoom: weekly Q&A",
+      "type": "shape",
+      "w": 260,
+      "x": 1296,
+      "y": 964
+    },
+    "e51": {
+      "color": "peach",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Luma: 3 CCK meetups + trip",
+      "type": "shape",
+      "w": 260,
+      "x": 1296,
+      "y": 1024
+    },
+    "e52": {
+      "color": "peach",
+      "h": 48,
+      "kind": "rounded",
+      "size": "small",
+      "text": "Named contact at MM",
+      "type": "shape",
+      "w": 260,
+      "x": 1296,
+      "y": 1084
+    },
+    "e53": {
+      "from": "e24",
+      "fromSide": "bottom",
+      "to": "e28",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e54": {
+      "from": "e30",
+      "fromSide": "bottom",
+      "to": "e40",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e55": {
+      "from": "e44",
+      "fromSide": "top",
+      "to": "e35",
+      "toSide": "bottom",
+      "type": "arrow"
+    },
+    "e56": {
+      "from": "e44",
+      "fromSide": "bottom",
+      "to": "e49",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e57": {
+      "from": "e49",
+      "fromSide": "right",
+      "to": "e36",
+      "toSide": "left",
+      "type": "arrow"
+    },
+    "e58": {
+      "from": "e37",
+      "fromSide": "bottom",
+      "to": "e45",
+      "toSide": "top",
+      "type": "arrow"
+    },
+    "e59": {
+      "color": "yellow",
+      "h": 76,
+      "kind": "rounded",
+      "size": "small",
+      "text": "**One login.** The website asks beehiiv who you are each time, so one payment unlocks everything.",
+      "textAlign": "left",
+      "type": "shape",
+      "w": 480,
+      "x": 0,
+      "y": 1200
+    },
+    "e60": {
+      "color": "yellow",
+      "h": 76,
+      "kind": "rounded",
+      "size": "small",
+      "text": "**Tags decide access.** 'Member' opens everything blue; 'Inner Circle' adds the peach on top.",
+      "textAlign": "left",
+      "type": "shape",
+      "w": 480,
+      "x": 540,
+      "y": 1200
+    },
+    "e61": {
+      "color": "yellow",
+      "h": 76,
+      "kind": "rounded",
+      "size": "small",
+      "text": "**Inner Circle is people first:** the call, personal invites and a named contact at MM.",
+      "textAlign": "left",
+      "type": "shape",
+      "w": 480,
+      "x": 1080,
+      "y": 1200
+    }
+  }
+}
