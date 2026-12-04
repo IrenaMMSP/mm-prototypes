@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pack Your Plan B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3ECE0; --surface:#E9DFCE; --surface-2:#DDD0B9; --ink:#16130F; --muted:#5F574C;
+  --gold:#7E5D33; --fill:#CBA978; --fill-ink:#16130F; --line:rgba(22,19,15,.14);
+  --news:#16130F; --news-ink:#F3ECE0; --alert:#B8291D; --alert-soft:rgba(184,41,29,.08); --good:#2F6B3B;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E0D0C; --surface:#1A1814; --surface-2:#26221D; --ink:#F2ECE2; --muted:#A39A8C;
+    --gold:#D6B686; --line:rgba(242,236,226,.12); --news:#F2ECE2; --news-ink:#16130F;
+    --alert:#F05A47; --alert-soft:rgba(240,90,71,.1); --good:#8FC48C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E0D0C; --surface:#1A1814; --surface-2:#26221D; --ink:#F2ECE2; --muted:#A39A8C;
+  --gold:#D6B686; --line:rgba(242,236,226,.12); --news:#F2ECE2; --news-ink:#16130F;
+  --alert:#F05A47; --alert-soft:rgba(240,90,71,.1); --good:#8FC48C; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.display{font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;font-weight:400;letter-spacing:.01em;line-height:.98;text-transform:uppercase}
+
+.top{display:flex;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{height:28px;width:auto;display:block;filter:brightness(.62) saturate(1.3)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo{filter:none}}
+:root[data-theme="dark"] .logo{filter:none}
+.mark{font-weight:700;font-size:11px;letter-spacing:.22em}
+
+main{max-width:30rem;margin:0 auto;padding:22px 20px 40px}
+section[hidden],[hidden]{display:none!important}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.lede{font-size:17px;line-height:1.55;margin:0 0 18px}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:16px 18px;font-weight:600;font-size:16px;text-align:center;text-decoration:none}
+.btn-primary{background:var(--fill);color:var(--fill-ink)}
+.btn-alert{background:var(--alert);color:#fff}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn + .btn{margin-top:10px}
+.btn:disabled{opacity:.4;cursor:default}
+
+/* journey strip */
+.journey{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:0 0 18px}
+.journey div{display:flex;flex-direction:column;gap:5px}
+.journey i{height:4px;border-radius:2px;background:var(--surface-2)}
+.journey span{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.15}
+.journey .done i{background:var(--fill)}
+.journey .now i{background:var(--alert)}
+.journey .now span{color:var(--ink)}
+
+/* intro */
+.intro h1{font-size:clamp(50px,15vw,84px);margin:0 0 16px}
+.intro h1 span{color:var(--gold)}
+.steps{list-style:none;margin:0 0 22px;padding:0;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.steps li::before{content:counter(s);font-family:Anton,Impact,sans-serif;font-size:22px;line-height:1.1;color:var(--gold)}
+.steps b{font-weight:600}
+.story{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:var(--surface);border-radius:14px;padding:16px;margin:0 0 22px}
+.avatar{width:44px;height:44px;border-radius:50%;background:#222 url(data:image/jpeg;base64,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) center/cover no-repeat}
+.story blockquote{margin:0;font-style:italic;font-size:15.5px;line-height:1.5}
+.story cite{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:6px}
+
+/* quiz */
+.prog{display:flex;gap:5px;margin-bottom:22px}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--surface-2)}
+.prog i.on{background:var(--fill)}
+.qnum{color:var(--muted);font-weight:600;font-size:14px;margin:0 0 8px}
+.qtitle{font-size:26px;font-weight:700;line-height:1.2;margin:0 0 8px}
+.qsub{color:var(--muted);margin:0 0 20px}
+.qopts{display:grid;gap:9px}
+.qopt{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:16px;text-align:left;font-weight:600;font-size:16px}
+.qback{background:none;border:0;color:var(--muted);font-weight:600;padding:14px 0 0;font-size:14px}
+
+/* stage screens */
+.stage h2{font-size:clamp(46px,14vw,72px);margin:0 0 14px}
+.facts{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
+.facts li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts b{font-weight:600}
+.note{border:1.5px solid var(--good);border-radius:12px;padding:12px 14px;margin:0 0 22px;font-size:15px}
+.note b{color:var(--good)}
+
+/* pack */
+.packbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.packbar .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:8px}
+.clock{font-family:Anton,Impact,sans-serif;font-size:56px;line-height:.9}
+.clock small{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
+.clock.low{color:var(--alert);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.4}}
+.units{text-align:right;font-weight:600;font-size:14px;color:var(--muted)}
+.units b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;color:var(--gold);line-height:1}
+.cap{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.cap i{height:8px;border-radius:2px;background:var(--surface-2)}
+.cap i.on{background:var(--fill)}
+.cap.full i.on{background:var(--alert)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:28px}
+.chips .empty{color:var(--muted);font-size:14px}
+.chip{border:1px solid var(--gold);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:500}
+.cat{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.item{border:1px solid var(--line);background:transparent;border-radius:10px;padding:10px 11px;text-align:left;font-size:13.5px;line-height:1.3;display:flex;flex-direction:column;gap:6px;min-height:62px}
+.item .w{display:flex;gap:3px;align-items:center}
+.item .w i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.item .w em{font-style:normal;font-size:11px;color:var(--muted);margin-left:4px}
+.item[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.item[aria-pressed="true"] .w i{background:var(--fill)}
+.item[aria-pressed="true"] .w em{color:var(--fill)}
+.item.mine{border-color:var(--good);border-width:1.5px}
+.shelf{margin-bottom:96px}
+.dock{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg) 72%,transparent);padding:18px 0 calc(14px + env(safe-area-inset-bottom,0px));margin:-96px 0 0}
+
+/* last look */
+.look{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
+.look li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.look li b{font-weight:700}
+.look li.warn b{color:var(--alert)}
+
+/* crisis */
+.news{background:var(--news);color:var(--news-ink);border-radius:14px;overflow:hidden;margin-bottom:16px;animation:drop .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}}
+#crisis.p1 #stamp,#crisis.p1 #exposeBox{display:none}
+.news-img{aspect-ratio:16/9;background:#222 center/cover no-repeat;position:relative}
+.news-img::after{content:"Illustrative image";position:absolute;right:8px;bottom:6px;font-size:10px;color:rgba(255,255,255,.75);letter-spacing:.04em}
+.news-top{display:flex;justify-content:space-between;background:var(--alert);color:#fff;padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.14em}
+.news-body{padding:16px 16px 18px}
+.news h3{font-size:clamp(28px,8.5vw,38px);margin:0 0 10px}
+.news p{margin:0 0 10px;font-size:15px}
+.prec{border-top:1px solid rgba(127,127,127,.3);padding-top:10px;margin:0!important;font-size:13.5px!important;opacity:.85}
+.prec b{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;display:block;margin-bottom:2px}
+.stamp{display:inline-block;font-family:Anton,Impact,sans-serif;font-size:28px;text-transform:uppercase;padding:2px 12px;border:3px solid currentColor;border-radius:6px;transform:rotate(-2deg);margin:0 0 12px}
+.stamp.fail{color:var(--alert)} .stamp.barely{color:var(--gold)} .stamp.ok{color:var(--good)}
+.reveal{opacity:0;transition:opacity .4s}
+.reveal.show{opacity:1}
+.why{background:var(--surface);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.why b{font-weight:700}
+.plabel{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.pill{font-size:13px;border-radius:999px;padding:5px 10px;border:1px solid var(--good);color:var(--good);font-weight:500}
+.pill.no{border-color:var(--line);color:var(--muted)}
+.redh{font-family:Anton,Impact,sans-serif;text-transform:uppercase;color:var(--alert);font-size:24px;line-height:1;margin:0 0 8px;font-weight:400}
+.alert{border:1.5px solid var(--alert);background:var(--alert-soft);border-radius:14px;padding:16px;margin-bottom:18px}
+.alert p{margin:0;font-weight:600}
+.alert .sub{font-weight:400;margin-top:10px;font-size:14.5px}
+.alert .sub b{font-weight:700}
+
+/* leaving */
+.scene{background:var(--surface);border-radius:14px;padding:16px;margin-bottom:12px}
+.scene .when{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--alert);margin:0 0 4px}
+.scene h3{font-size:21px;font-weight:700;line-height:1.25;margin:0 0 6px}
+.scene p{margin:0;color:var(--muted)}
+.dclock{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.dclock .bar{flex:1;height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.dclock .bar i{display:block;height:100%;width:100%;background:var(--alert)}
+.dclock span{font-family:Anton,Impact,sans-serif;font-size:22px;min-width:2.2ch;text-align:right;color:var(--alert)}
+.opts{display:grid;gap:8px;margin-bottom:14px}
+.opt{border:1px solid var(--line);background:transparent;border-radius:10px;padding:13px 14px;text-align:left;font-weight:600;font-size:15px}
+.opt span{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.picked{border-color:var(--ink);opacity:1}
+.outcome{border-radius:12px;padding:14px 16px;margin-bottom:14px;font-weight:600}
+.outcome.ok{border:1.5px solid var(--good);color:var(--good)}
+.outcome.bad{border:1.5px solid var(--alert);background:var(--alert-soft);color:var(--alert)}
+.outcome small{display:block;font-weight:400;color:var(--ink);margin-top:4px;font-size:14px}
+.outcome .cost{display:block;font-weight:500;color:var(--muted);margin-top:6px;font-size:13.5px}
+
+/* result */
+.verdict{background:var(--alert);color:#fff;border-radius:18px;padding:24px 20px;margin-bottom:18px}
+.verdict.mid{background:var(--fill);color:var(--fill-ink)}
+.verdict.good{background:var(--good);color:#fff}
+.verdict .k{font-size:12px;font-weight:700;letter-spacing:.16em;opacity:.85;margin:0 0 8px}
+.verdict h2{font-size:clamp(48px,15vw,76px);margin:0}
+.split{display:grid;gap:10px;margin:0 0 18px}
+.split div{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.split p{margin:0;font-size:15px}
+.split .h{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.gaps{background:var(--surface);border-radius:16px;padding:18px 16px;margin-bottom:18px}
+.gaps h3{font-size:28px;margin:0 0 8px}
+.gap{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;padding:11px 0;border-top:1px solid var(--line);font-weight:600;font-size:15px}
+.gap small{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:2px}
+.tag{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.tag.yes{color:var(--good);border:1px solid var(--good)}
+.tag.bad{color:var(--alert);border:1px solid var(--alert)}
+.aside{font-size:15px;font-style:italic;margin:0 0 18px}
+.cta h3{font-size:30px;margin:0 0 8px}
+.cta p{margin:0 0 16px;color:var(--muted)}
+.disc{font-size:12px;color:var(--muted);margin:22px 0 0}
+
+.flash{position:fixed;inset:0;z-index:30;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.flash.on{opacity:1;pointer-events:auto}
+.flash span{font-size:clamp(64px,20vw,140px);color:#fff;transform:scale(1.4) rotate(-3deg);transition:transform .4s cubic-bezier(.2,.8,.2,1);text-align:center;padding:0 16px}
+.flash.on span{transform:scale(1) rotate(-3deg)}
+.flash.fail{background:var(--alert)} .flash.ok{background:var(--good)} .flash.barely{background:#CBA978} .flash.barely span{color:#16130F}
+.step{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.step.show{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;max-width:min(90vw,26rem);text-align:center;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><img class="logo" alt="" src="data:image/png;base64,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"><span class="mark">MILLIONAIRE MIGRANTS</span></span>
+</header>
+
+<main>
+  <!-- INTRO -->
+  <section class="intro" id="intro">
+    <p class="kicker">A five-minute game</p>
+    <h1 class="display">Could you leave <span>tonight?</span></h1>
+    <p class="lede">A crisis hits where you live. You have 45 seconds to pack one bag. Then you see whether it, and what you already have in place, would protect you and your family.</p>
+    <ol class="steps">
+      <li><span><b>Six quick questions</b> about your passports, residency and money.</span></li>
+      <li><span><b>45 seconds to pack.</b> You can’t take everything.</span></li>
+      <li><span><b>Three crises test your choices,</b> then you try to leave.</span></li>
+    </ol>
+    <div class="story">
+      <div class="avatar" aria-hidden="true"></div>
+      <blockquote>“When the drones came over the UAE, we had bags packed by the door. Deciding what went in them for my family, with the clock ticking, was harder than I expected.”<cite>Jeremy Savory, CEO</cite></blockquote>
+    </div>
+    <button class="btn btn-primary" id="startBtn">Start</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" hidden>
+    <div class="prog" id="prog"></div>
+    <p class="qnum" id="qnum"></p>
+    <p class="qtitle" id="qtitle"></p>
+    <p class="qsub" id="qsub"></p>
+    <div class="qopts" id="qopts"></div>
+    <button class="qback" id="qback">Back</button>
+  </section>
+
+  <!-- READY -->
+  <section class="stage" id="ready" hidden>
+    <p class="kicker">Next: packing</p>
+    <h2 class="display">Ready?</h2>
+    <ul class="facts">
+      <li><b>45 seconds</b> once you start the clock.</li>
+      <li><b>8 units of space.</b> Heavy items take more.</li>
+      <li><b>Tap to pack,</b> tap again to take it out.</li>
+    </ul>
+    <div class="note" id="ownedNote" hidden></div>
+    <button class="btn btn-alert" id="goBtn">Start the clock</button>
+  </section>
+
+  <!-- PACK -->
+  <section id="pack" hidden>
+    <div class="packbar">
+      <div class="row">
+        <div class="clock" id="clock" aria-live="off">45<small>sec</small></div>
+        <div class="units"><b id="unitsNum">0</b> / 8 units</div>
+      </div>
+      <div class="cap" id="cap"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="shelf" id="shelf"></div>
+    <div class="dock"><button class="btn btn-primary" id="sealBtn">Seal the bag</button></div>
+  </section>
+
+  <!-- LAST LOOK -->
+  <section class="stage" id="lastlook" hidden>
+    <p class="kicker">Clock paused</p>
+    <h2 class="display">Last look.</h2>
+    <p class="lede">You’re about to close the bag. Still at home:</p>
+    <ul class="look" id="lookList"></ul>
+    <button class="btn btn-primary" id="backBtn">Go back</button>
+    <button class="btn btn-ghost" id="sealAnyway">Seal the bag</button>
+  </section>
+
+  <!-- INTERLUDE -->
+  <section class="stage" id="interlude" hidden>
+    <div class="journey" id="ilJourney"></div>
+    <p class="kicker" id="ilKicker"></p>
+    <h2 class="display" id="ilTitle"></h2>
+    <p class="lede" id="ilText"></p>
+    <div class="story" id="ilStory" hidden><div class="avatar" aria-hidden="true"></div><blockquote><span id="ilQuote"></span><cite>Jeremy Savory, CEO</cite></blockquote></div>
+    <button class="btn btn-primary" id="ilBtn"></button>
+  </section>
+
+  <!-- CRISIS -->
+  <section id="crisis" hidden>
+    <div class="journey" id="crJourney"></div>
+    <div id="phase1">
+    <div id="newsWrap"></div>
+    <p class="why step" id="whyLine"></p>
+    <div class="step" id="pillWrap"></div>
+    </div>
+    <span class="stamp step" id="stamp"></span>
+    <div class="alert" id="exposeBox"><h4 class="redh step">Where you’re exposed</h4><p class="step" id="exposedLine"></p><p class="sub step" id="fixLine"></p></div>
+    <button class="btn btn-primary" id="nextBtn" disabled>Next</button>
+  </section>
+
+  <!-- LEAVING -->
+  <section id="escape" hidden>
+    <div class="journey" id="esJourney"></div>
+    <div class="scene"><p class="when" id="cpWhen"></p><h3 id="cpTitle"></h3><p id="cpText"></p></div>
+    <div class="dclock" id="dclock"><div class="bar"><i id="dBar"></i></div><span id="dNum">20s</span></div>
+    <div class="opts" id="opts"></div>
+    <div id="outcome"></div>
+    <button class="btn btn-primary" id="escNext" hidden>Continue</button>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" hidden>
+    <div class="verdict" id="verdictBox">
+      <p class="k">YOUR RESULT</p>
+      <h2 class="display" id="verdictTitle"></h2>
+    </div>
+    <div class="gaps">
+      <h3 class="display" id="gapTitle"></h3>
+      <div id="gapRows"></div>
+    </div>
+    <div class="split">
+      <div><p class="h">What your bag did</p><p id="bagLine"></p></div>
+      <div><p class="h">What your setup did</p><p id="setupLine"></p></div>
+    </div>
+    <p class="aside" id="aside" hidden></p>
+    <div class="story">
+      <div class="avatar" aria-hidden="true"></div>
+      <blockquote>“Feeling stressed? So was I, and I do this for a living. You don’t have to make these decisions alone. Talk to us while things are calm.”<cite>Jeremy Savory, CEO</cite></blockquote>
+    </div>
+    <div class="cta">
+      <h3 class="display">Talk to us while things are calm</h3>
+      <p>A 45-minute Expert Session on your passports, residency, banking and tax, and a clear plan for what’s missing.</p>
+      <a class="btn btn-primary" id="bookBtn" href="#" target="_blank" rel="noopener">Book an Expert Session</a>
+      <button class="btn btn-ghost" id="shareBtn">Share the game</button>
+      <button class="btn btn-ghost" id="againBtn">Play again</button>
+    </div>
+    <p class="disc">Illustrative scenarios for education only, not legal, tax or investment advice. Precedents are summarised from public reporting.</p>
+  </section>
+</main>
+<div class="flash" id="flash"><span class="display" id="flashWord"></span></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== Settings ===== */
+const BOOK_URL = "https://millionairemigrant.com";
+const GAME_SECONDS = 45;
+const CAPACITY = 8;
+const DECISION_SECONDS = 20;
+
+/* ===== Items =====
+   w: space it takes · owned: only shown if the player has it · heart: sentimental
+   kids: only shown if the player has children · quip: light reaction when packed */
+const CATS = ["Already in place, if you pack it","Documents","Money and valuables","Gear and personal"];
+const ITEMS = [
+  {id:"second", cat:0, w:1, owned:"second", name:"Second passport"},
+  {id:"residency", cat:0, w:1, owned:"residency", name:"Residency card for another country"},
+  {id:"bank", cat:0, w:1, owned:"bank", name:"Card for your bank abroad"},
+  {id:"keys", cat:0, w:1, owned:"residency", name:"Keys to your home abroad"},
+  {id:"passport", cat:1, w:1, name:"Your passport"},
+  {id:"birth", cat:1, w:1, name:"Apostilled birth certificates"},
+  {id:"police", cat:1, w:1, name:"Police clearance certificate"},
+  {id:"marriage", cat:1, w:1, name:"Marriage certificate"},
+  {id:"school", cat:1, w:1, kids:true, name:"Kids’ school records"},
+  {id:"statements", cat:1, w:1, name:"Recent bank statements"},
+  {id:"usb", cat:1, w:1, name:"Encrypted USB with document copies"},
+  {id:"deeds", cat:1, w:1, name:"Original property title deeds", quip:"You can’t sell a house from a departure lounge."},
+  {id:"usd", cat:2, w:1, name:"Cash in USD and EUR"},
+  {id:"local", cat:2, w:1, name:"Cash in local currency", quip:"Sure about that?"},
+  {id:"cards", cat:2, w:1, name:"Your local bank cards"},
+  {id:"rolex", cat:2, w:1, name:"Rolex"},
+  {id:"ring", cat:2, w:1, heart:true, name:"Grandmother’s ring"},
+  {id:"crypto", cat:2, w:1, name:"Crypto hardware wallet"},
+  {id:"gold", cat:2, w:3, name:"1kg gold bar", quip:"3 units. A heavy choice, literally."},
+  {id:"handbag", cat:2, w:2, name:"Designer handbag", quip:"Bold."},
+  {id:"phone", cat:3, w:1, name:"Phone with 2 SIMs"},
+  {id:"powerbank", cat:3, w:1, name:"Power bank and chargers"},
+  {id:"laptop", cat:3, w:2, name:"Laptop"},
+  {id:"carkeys", cat:3, w:1, name:"Car keys"},
+  {id:"meds", cat:3, w:1, name:"Prescription medication"},
+  {id:"photos", cat:3, w:2, heart:true, name:"Family photo albums"}
+];
+const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const STRUCT = {second:"a second passport", residency:"residency in another country", bank:"money held abroad"};
+
+/* physical: you need the document in your hand, not just the right to it */
+const CRISES = [
+  {time:"DAY 1 · 02:14", head:"Regional airspace closed", body:"Airlines suspend all departures. Foreign governments begin evacuating their own nationals.",
+   prec:"Sudan, April 2023. Evacuation flights prioritised citizens of the countries sending them.",
+   exposed:"With one passport, only one government might come for you.",
+   helps:{passport:1, usd:1, phone:1, powerbank:1, cards:1},
+   cover:["second"], physical:true, coveredLine:"A second government can bring you out.", why:"Dual nationals had a second government arranging their way out."},
+  {time:"DAY 3", head:"Banks restrict withdrawals", body:"Daily limits imposed overnight. Transfers abroad suspended. Queues outside every branch.",
+   prec:"Lebanon, 2019. Depositors were locked out of their savings for years.",
+   exposed:"All your money sits in one bank, in one banking system.",
+   helps:{usd:1, gold:1, rolex:1, ring:1, crypto:1, statements:1},
+   cover:["bank"], coveredLine:"Your money abroad isn’t affected.", why:"An account in another country keeps your life running."},
+  {time:"DAY 5", head:"Large deposits seized", body:"In a bank rescue, deposits above the guaranteed limit are converted into bank shares.",
+   prec:"Cyprus, 2013. Uninsured deposits above €100,000 took heavy losses.",
+   exposed:"Everything you’ve built is held inside one banking system.",
+   helps:{gold:1, rolex:1, ring:1, crypto:1, usd:1},
+   cover:["bank"], coveredLine:"Your money isn’t all in one bank.", why:"Deposits spread across banks and countries."},
+  {time:"DAY 7", head:"Your sponsor cancels your visa", body:"The company restructures. Residency cancelled. Thirty days to leave.",
+   prec:"Employer-sponsored residency works this way in many countries.",
+   exposed:"Your right to live here depends on one employer.",
+   helps:{passport:1, birth:1, police:1, marriage:1, statements:1, laptop:1},
+   cover:["residency","second"], needs:"sponsored", coveredLine:"You already have somewhere else to live.", why:"A residency that doesn’t depend on an employer."},
+  {time:"DAY 9", head:"Your child ages out of sponsorship", body:"Your eldest turns 18. Their residency ends with their birthday. Thirty days to find a new visa.",
+   prec:"Dependent visas for adult children often end at 18 or 21.",
+   exposed:"Your child’s right to stay depends entirely on your sponsorship.",
+   helps:{birth:1, police:1, school:1, passport:1, usb:1},
+   cover:["residency","second"], needs:"kids", coveredLine:"Your family has somewhere else to live.", why:"A family residency elsewhere that covers adult children."},
+  {time:"DAY 11", head:"Currency loses 40% in a week", body:"The local currency slides against the dollar. Prices double by the weekend. Savings don’t.",
+   prec:"Lebanon. The pound lost more than 90% of its value after 2019.",
+   exposed:"Your savings are held in one currency, in one country.",
+   helps:{gold:1, rolex:1, ring:1, crypto:1, usd:1},
+   cover:["bank"], coveredLine:"Your savings are already in a stable currency abroad.", why:"Savings already held in a stable currency abroad."},
+  {time:"DAY 14", head:"Roads only. Border queues: 3 days", body:"Land crossings stay open. Lines stretch for kilometres. You carry what you can carry.",
+   prec:"Ukraine, 2022. Queues at western borders stretched for days.",
+   exposed:"You can only go where your one passport lets you.",
+   helps:{passport:1, carkeys:1, usd:1, phone:1, powerbank:1, meds:1, rolex:1},
+   cover:["second","residency"], physical:true, coveredLine:"You have somewhere to go on the other side.", why:"A second passport or residency gives you somewhere to go."}
+];
+
+const LOOK = {passport:"Still on the desk.", carkeys:"On the kitchen counter.", phone:"Charging by the bed.", laptop:"Your whole work life is on it.", gold:"Heavy, but it’s gold.", handbag:"You paid a lot for it.", ring:"It’s been in the family for generations.", photos:"You can’t replace them.", second:"In the drawer.", residency:"In the drawer.", bank:"In your other wallet.", usd:"Still in the safe.", meds:"In the bathroom cabinet.", birth:"In the filing cabinet.", statements:"In the filing cabinet."};
+
+/* Crisis images: paste an image URL (or data URI) for each key. Empty = no image. */
+const IMAGES = {airspace:"", banks:"", seized:"", visa:"", child:"", currency:"", border:""};
+["airspace","banks","seized","visa","child","currency","border"].forEach((k, i) => CRISES[i].key = k);
+
+/* Jeremy's lines, taken from his own voice notes */
+const JEREMY = {
+  crises:"“Somebody always said: you can’t go around with a gold bar. A Rolex is your flight home. Everyone roughly knows what it’s worth.”",
+  leaving:"“Keep your birth certificates apostilled and ready. If you ever need residency somewhere new in a hurry, it’s one of the first documents they ask for.”"
+};
+
+/* ===== Questionnaire ===== */
+const QUESTIONS = [
+  {key:"second", title:"How many passports do you hold?", sub:"Citizenships, not travel documents.", opts:[["One",false],["Two or more",true]]},
+  {key:"residency", title:"Do you have the right to live in a second country?", sub:"A residency permit, golden visa or permanent residency outside the country you live in now.", opts:[["Yes",true],["No",false]]},
+  {key:"sponsored", title:"Your residency where you live now is…", sub:"", opts:[["Tied to my employer",true],["Through my own company or investment",false],["I’m a citizen here",false]]},
+  {key:"bank", title:"Where is your money held?", sub:"Bank accounts and investments.", opts:[["Mostly in one country",false],["Spread across two or more countries",true]]},
+  {key:"trust", title:"Do you hold assets in a trust, foundation or holding company?", sub:"", opts:[["Yes",true],["No",false]]},
+  {key:"kids", title:"Do you have children?", sub:"", opts:[["Yes",true],["No",false]]}
+];
+
+/* ===== State ===== */
+let S = {}, qi = 0, packed = [], timeLeft, timerId, round, deck, coveredN, cp, cpResults, decisionId, settled, lookSeen;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const used = () => packed.reduce((s, id) => s + byId[id].w, 0);
+const owns = k => !!S[k];
+const has = id => packed.includes(id);
+const shelfItems = () => ITEMS.filter(i => (!i.owned || owns(i.owned)) && (!i.kids || S.kids));
+
+function show(id){
+  ["intro","quiz","ready","pack","lastlook","interlude","crisis","escape","result"].forEach(s => $(s).hidden = s !== id);
+  window.scrollTo({top:0});
+}
+let toastT;
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400);
+}
+const STAGES = ["Crisis 1","Crisis 2","Crisis 3","Get out","Get in","Settle"];
+function journey(el, at){
+  $(el).innerHTML = STAGES.map((s, i) => `<div class="${i < at ? "done" : i === at ? "now" : ""}"><i></i><span>${s}</span></div>`).join("");
+}
+function interlude(at, kicker, title, text, quote, btn, next){
+  journey("ilJourney", at);
+  $("ilKicker").textContent = kicker; $("ilTitle").textContent = title; $("ilText").textContent = text;
+  $("ilStory").hidden = !quote; $("ilQuote").textContent = quote || "";
+  $("ilBtn").textContent = btn; $("ilBtn").onclick = next; show("interlude");
+}
+
+/* ===== Quiz ===== */
+function startQuiz(){ S = {}; qi = 0; show("quiz"); renderQ(); }
+function renderQ(){
+  const q = QUESTIONS[qi];
+  $("prog").innerHTML = QUESTIONS.map((_, i) => `<i class="${i <= qi ? "on" : ""}"></i>`).join("");
+  $("qnum").textContent = `Question ${qi + 1} of ${QUESTIONS.length}`;
+  $("qtitle").textContent = q.title; $("qsub").textContent = q.sub; $("qsub").hidden = !q.sub;
+  $("qopts").innerHTML = "";
+  q.opts.forEach(([label, val]) => {
+    const b = document.createElement("button"); b.className = "qopt"; b.textContent = label;
+    b.onclick = () => { S[q.key] = val; qi++; qi < QUESTIONS.length ? renderQ() : showReady(); };
+    $("qopts").appendChild(b);
+  });
+  $("qback").style.visibility = qi ? "visible" : "hidden";
+}
+function showReady(){
+  const mine = ITEMS.filter(i => i.owned && owns(i.owned)).map(i => i.name.toLowerCase());
+  const n = $("ownedNote"); n.hidden = !mine.length;
+  if (mine.length) n.innerHTML = `<b>You have things already in place.</b> They’re on the shelf in green: ${mine.join(", ")}. They only help if you pack them.`;
+  show("ready");
+}
+
+/* ===== Packing ===== */
+function buildShelf(){
+  const shelf = $("shelf"); shelf.innerHTML = "";
+  const list = shelfItems();
+  CATS.forEach((c, ci) => {
+    const its = list.filter(i => i.cat === ci);
+    if (!its.length) return;
+    const h = document.createElement("p"); h.className = "cat"; h.textContent = c; shelf.appendChild(h);
+    const g = document.createElement("div"); g.className = "items";
+    its.forEach(it => {
+      const b = document.createElement("button");
+      b.className = "item" + (it.owned ? " mine" : "");
+      b.dataset.id = it.id;
+      b.innerHTML = `<span>${it.name}</span><span class="w">${"<i></i>".repeat(it.w)}<em>${it.w} unit${it.w > 1 ? "s" : ""}</em></span>`;
+      b.onclick = () => toggle(it.id);
+      g.appendChild(b);
+    });
+    shelf.appendChild(g);
+  });
+}
+function renderBag(){
+  const u = used();
+  $("unitsNum").textContent = u;
+  $("cap").innerHTML = Array.from({length:CAPACITY}, (_, i) => `<i class="${i < u ? "on" : ""}"></i>`).join("");
+  $("cap").classList.toggle("full", u >= CAPACITY);
+  $("chips").innerHTML = packed.length ? packed.map(id => `<span class="chip">${byId[id].name}</span>`).join("") : `<span class="empty">Your bag is empty.</span>`;
+  document.querySelectorAll(".item").forEach(el => el.setAttribute("aria-pressed", packed.includes(el.dataset.id)));
+}
+function toggle(id){
+  if (packed.includes(id)) packed = packed.filter(x => x !== id);
+  else if (used() + byId[id].w > CAPACITY){ toast("Not enough space. Something has to go."); return; }
+  else { packed.push(id); if (byId[id].quip) toast(byId[id].quip); }
+  renderBag();
+}
+function tickClock(){
+  const el = $("clock");
+  el.innerHTML = `${Math.max(timeLeft, 0)}<small>sec</small>`;
+  el.classList.toggle("low", timeLeft <= 10);
+}
+function runClock(){
+  clearInterval(timerId);
+  timerId = setInterval(() => {
+    timeLeft--; tickClock();
+    if (timeLeft <= 0){ clearInterval(timerId); toast("Time’s up. This is what you’re leaving with."); sealed(); }
+  }, 1000);
+}
+function startPacking(){
+  packed = []; coveredN = 0; cpResults = []; settled = false; lookSeen = false;
+  const pool = CRISES.map((c, i) => [c, i]).filter(([c]) => (c.needs !== "sponsored" || S.sponsored) && (c.needs !== "kids" || S.kids));
+  deck = pool.sort(() => Math.random() - .5).slice(0, 3).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  buildShelf(); renderBag(); show("pack");
+  timeLeft = GAME_SECONDS; tickClock(); runClock();
+}
+function trySeal(){
+  if (!packed.length){ toast("Your bag is empty. Pack something."); return; }
+  const left = [];
+  const avail = shelfItems().filter(i => LOOK[i.id] && !has(i.id));
+  const must = avail.filter(i => i.owned || i.heart);
+  const others = avail.filter(i => !i.owned && !i.heart).sort(() => Math.random() - .5).slice(0, Math.max(2, 5 - must.length));
+  [...must, ...others].sort(() => Math.random() - .5).slice(0, 6).forEach(i => left.push(`<li><b>${i.name}.</b> ${LOOK[i.id]}</li>`));
+  if (!left.length || lookSeen){ clearInterval(timerId); sealed(); return; }
+  lookSeen = true; clearInterval(timerId);
+  $("lookList").innerHTML = left.join("");
+  $("backBtn").textContent = `Go back · ${timeLeft} sec left`;
+  show("lastlook");
+}
+function sealed(){
+  interlude(0, "Bag sealed", "What happens next.", "Over the next two weeks, three things go wrong. After each one, you’ll see what in your bag helped, and what you were missing.", JEREMY.crises, "See what happens", () => { round = 0; showCrisis(); });
+}
+
+/* ===== Crises ===== */
+function coverState(c){
+  for (const k of c.cover){
+    if (!owns(k)) continue;
+    if (c.physical && !has(k)) return {state:"forgot", k};
+    return {state:"covered", k};
+  }
+  return {state:"none"};
+}
+function showCrisis(){
+  show("crisis"); journey("crJourney", round);
+  const c = deck[round];
+  $("newsWrap").innerHTML = `<article class="news"><div class="news-top"><span>BREAKING</span><span>${c.time}</span></div>${IMAGES[c.key] ? `<div class="news-img" style="background-image:url('${IMAGES[c.key]}')"></div>` : ""}
+    <div class="news-body"><h3 class="display">${c.head}</h3><p>${c.body}</p><p class="prec"><b>It has happened before</b>${c.prec}</p></div></article>`;
+  const helped = packed.filter(id => c.helps[id] || (c.cover.includes(id) && owns(id)));
+  const idle = packed.filter(id => !helped.includes(id));
+  const cs = coverState(c), st = $("stamp");
+  let why;
+  if (cs.state === "covered"){
+    st.textContent = "Covered"; st.className = "stamp step ok"; coveredN++;
+    why = `<b>Why:</b> you have ${STRUCT[cs.k]}. ${c.coveredLine}`;
+  } else if (cs.state === "forgot"){
+    st.textContent = "Partly covered"; st.className = "stamp step barely";
+    why = `<b>Why:</b> you have ${STRUCT[cs.k]}, but the document is at home. Having it isn’t enough if it’s in a drawer.`;
+  } else if (helped.length >= 3){
+    st.textContent = "Partly covered"; st.className = "stamp step barely";
+    why = `<b>Why:</b> ${helped.length} things in your bag helped. Enough for the first days, but nothing you set up in advance solves this.`;
+  } else {
+    st.textContent = "Exposed"; st.className = "stamp step fail";
+    why = `<b>Why:</b> ${helped.length ? `only ${helped.length} thing${helped.length > 1 ? "s" : ""} in your bag helped` : "nothing in your bag helped"}, and nothing you set up in advance covers this.`;
+  }
+  $("whyLine").innerHTML = why;
+  let pills = "";
+  if (helped.length) pills += `<p class="plabel">Helped</p><div class="pills">${helped.map(id => `<span class="pill">${byId[id].name}</span>`).join("")}</div>`;
+  if (idle.length) pills += `<p class="plabel">Didn’t help here</p><div class="pills">${idle.map(id => `<span class="pill no">${byId[id].name}</span>`).join("")}</div>`;
+  $("pillWrap").innerHTML = pills;
+  $("exposeBox").hidden = cs.state === "covered";
+  $("exposedLine").textContent = c.exposed;
+  const avail = shelfItems().map(i => i.id);
+  const left = Object.keys(c.helps).filter(id => !has(id) && avail.includes(id)).slice(0, 4).map(id => byId[id].name.toLowerCase());
+  $("fixLine").innerHTML = (cs.state === "forgot" ? `<b>What would have helped:</b> packing it.` : `<b>What would have helped:</b> ${STRUCT[c.cover[0]]}, set up in advance. ${c.why}`) + (left.length ? `<br><b>Left behind:</b> ${left.join(", ")}.` : "");
+  revealCrisis(st.textContent, st.className.split(" ").pop());
+}
+let rTimers = [], crisisPhase = 1, verdictWord = "", verdictKind = "";
+function revealCrisis(word, kind){
+  rTimers.forEach(clearTimeout); rTimers = [];
+  verdictWord = word; verdictKind = kind; crisisPhase = 1; $("crisis").classList.add("p1");
+  $("phase1").hidden = false;
+  const steps = [...document.querySelectorAll("#crisis .step")];
+  steps.forEach(el => el.classList.remove("show"));
+  const btn = $("nextBtn"); btn.textContent = "See your result"; btn.disabled = true;
+  if (reduced){ $("whyLine").classList.add("show"); $("pillWrap").classList.add("show"); btn.disabled = false; return; }
+  rTimers.push(setTimeout(() => $("whyLine").classList.add("show"), 500));
+  rTimers.push(setTimeout(() => { $("pillWrap").classList.add("show"); btn.disabled = false; }, 1000));
+}
+function showVerdict(){
+  crisisPhase = 2; $("crisis").classList.remove("p1");
+  const btn = $("nextBtn"); btn.disabled = true;
+  btn.textContent = round < 2 ? "Next crisis" : "Continue";
+  const later = [...document.querySelectorAll("#crisis .step")].filter(el => !el.closest("#phase1") && !el.closest("[hidden]"));
+  const fl = $("flash");
+  let done = false;
+  const after = () => {
+    if (done) return; done = true;
+    rTimers.forEach(clearTimeout); rTimers = [];
+    fl.classList.remove("on");
+    $("phase1").hidden = true;
+    window.scrollTo({top:0});
+    later.forEach((el, i) => rTimers.push(setTimeout(() => el.classList.add("show"), reduced ? 0 : 200 + i * 450)));
+    rTimers.push(setTimeout(() => btn.disabled = false, reduced ? 0 : 200 + later.length * 450));
+  };
+  if (reduced){ after(); return; }
+  $("flashWord").textContent = verdictWord; fl.className = "flash " + verdictKind;
+  fl.onclick = after;
+  requestAnimationFrame(() => fl.classList.add("on"));
+  rTimers.push(setTimeout(after, 1500));
+}
+$("nextBtn").onclick = () => {
+  if (crisisPhase === 1){ showVerdict(); return; }
+  round++;
+  if (round < 3) showCrisis();
+  else interlude(3, "Two weeks in", "Time to leave.", `Now you try to leave, in three steps: get out of the country, get through immigration, and find somewhere to live. You have ${DECISION_SECONDS} seconds to decide each one.`, JEREMY.leaving, "Start leaving", startEscape);
+};
+
+/* ===== Leaving ===== */
+function checkpoints(){
+  const right = owns("second") || owns("residency");
+  const doc = has("second") || has("residency");
+  const pass = has("passport") || has("second");
+  return [
+  {when:"DAY 16 · 04:30", title:"A way out opens", text:"One commercial flight leaves this morning. The roads are open. An evacuation is being organised.",
+   opts:[
+     {t:"Buy the last seat out", s:"$4,800, cash or card", go:() => !pass ? [false,"No passport in your bag.","They won’t let you board."] : has("usd") ? [true,"You’re on the flight.","Hard currency got you a seat."] : has("cards") || has("bank") ? [true,"Card accepted.","The payment went through, just."] : has("rolex") ? [true,"The Rolex buys you a seat.","Your flight home, exactly as they say."] : [false,"Payment declined.","No dollars and no working card."]},
+     {t:"Drive to the land border", s:"Three days of queues", go:() => !has("carkeys") ? [false,"You never left the city.","The car keys are still on the kitchen counter."] : pass ? [true,"You reach the border.","Seventy hours later, you’re at the front of the queue."] : [false,"Turned back at the border.","You left your passport behind."]},
+     {t:"Join the evacuation flight", s:"Free, if you’re on the list", go:() => has("second") ? [true,"Your second country’s embassy gets you out.","This is exactly what a second passport is for."] : owns("second") ? [false,"Your second passport is at home.","You’re eligible, but can’t prove it in time."] : [false,"You’re not on the list.","Evacuations are for the evacuating country’s own nationals."]}
+   ], cost:"You get out three days later, on a crowded bus. It costs you time, money and nerves.", timeout:[false,"You hesitated.","The last seats sold while you were deciding."]},
+  {when:"ARRIVAL · IMMIGRATION", title:"“Purpose of visit, and how long are you staying?”", text:"The officer looks at you, then at your documents.",
+   opts:[
+     {t:"Show your passport", s:"Enter as a visitor", go:() => pass ? [true,"Visitor entry: 30 days.","You’re in, but only as a visitor."] : [false,"No passport in your bag.","You’re taken to a side room while they check who you are."]},
+     {t:"Show your residency card or second passport", s:"If you have one for this country", go:() => doc ? [true,"Welcome home.","You have the right to live here. No questions asked."] : right ? [false,"You have the right to live here, but no document to prove it.","It’s in a drawer at home."] : [false,"You don’t have one.","The officer waits for another document."]},
+     {t:"Show proof of funds", s:"Bank statements and documents", go:() => pass && has("statements") ? [true,"Visitor entry: 90 days.","Proof of funds buys you time."] : [false,"Not enough paperwork.","A long wait in secondary inspection."]}
+   ], cost:"After hours in secondary inspection, you get a short visitor stamp.", timeout:[false,"You hesitated.","Nervous answers get you sent to secondary inspection."]},
+  {when:"DAY 47", title:"Where do you live now?", text:"You need a legal place to live, a bank that will open an account, and schools if you have kids.",
+   opts:(right ? [{t:"Settle in your second country", s:"Where you already have the right to live", go:() => [true,"You’re settled.", has("keys") ? "You walk into your own home tonight." : "Residency, banking and schools, already within reach."]}] : []).concat([
+     {t:"Go back home", s:"Wait it out", go:() => [false,"Home is the crisis you left.","Banks are still restricted and the currency is still falling."]},
+     {t:"Apply for residency here", s:"Start the application now", go:() => has("birth") && has("police") ? [false,"Application filed. Decision in 4 to 6 months.","Your visitor stay ends in days."] : [false,"Application on hold.","Missing apostilled documents. Getting them from abroad takes months."]},
+     {t:"Move on to another country", s:"Another border, another stamp", go:() => [false,"Another visitor stamp.","Without residency somewhere, you’re a visitor everywhere."]}
+   ]), cost:"", timeout:[false,"You waited too long.","Your visitor stay runs out."]}
+  ];
+}
+let CPS;
+function startEscape(){ cp = 0; CPS = checkpoints(); show("escape"); showCheckpoint(); }
+function showCheckpoint(){
+  const c = CPS[cp];
+  journey("esJourney", 3 + cp);
+  $("cpWhen").textContent = c.when; $("cpTitle").textContent = c.title; $("cpText").textContent = c.text;
+  $("outcome").innerHTML = ""; $("escNext").hidden = true; $("dclock").hidden = false;
+  const opts = $("opts"); opts.innerHTML = "";
+  c.opts.forEach(o => {
+    const b = document.createElement("button"); b.className = "opt";
+    b.innerHTML = `${o.t}<span>${o.s}</span>`;
+    b.onclick = () => { b.classList.add("picked"); resolve(o.go(), c); };
+    opts.appendChild(b);
+  });
+  const start = performance.now(), total = DECISION_SECONDS * 1000;
+  cancelAnimationFrame(decisionId);
+  const tick = now => {
+    const p = Math.max(0, 1 - (now - start) / total);
+    $("dBar").style.width = (p * 100) + "%";
+    $("dNum").textContent = Math.ceil(p * DECISION_SECONDS) + "s";
+    if (p <= 0){ resolve(c.timeout, c); return; }
+    decisionId = requestAnimationFrame(tick);
+  };
+  decisionId = requestAnimationFrame(tick);
+}
+function resolve([ok, head, sub], c){
+  cancelAnimationFrame(decisionId);
+  $("dclock").hidden = true;
+  document.querySelectorAll(".opt").forEach(b => b.disabled = true);
+  cpResults[cp] = ok;
+  $("outcome").innerHTML = `<div class="outcome ${ok ? "ok" : "bad"}">${head}<small>${sub}</small>${!ok && c.cost ? `<span class="cost">${c.cost}</span>` : ""}</div>`;
+  if (cp === 2) settled = ok;
+  const btn = $("escNext"); btn.hidden = false;
+  btn.textContent = cp === 2 ? "See your result" : "Next decision";
+  btn.onclick = () => { if (cp === 2) showResult(); else { cp++; showCheckpoint(); } };
+}
+
+/* ===== Result ===== */
+function showResult(){
+  show("result");
+  const box = $("verdictBox"), gaps = ["second","residency","bank","trust"].filter(k => !owns(k));
+  if (settled && coveredN >= 2){ box.className = "verdict good"; $("verdictTitle").textContent = "Well prepared."; }
+  else if (settled || coveredN >= 1){ box.className = "verdict mid"; $("verdictTitle").textContent = "Partly ready."; }
+  else { box.className = "verdict"; $("verdictTitle").textContent = "Not ready yet."; }
+  const smooth = cpResults.filter(Boolean).length;
+  $("bagLine").textContent = smooth >= 2 ? `Got you through the first days. ${smooth} of 3 decisions on the way out went smoothly.` : `Got you through some of it, but ${3 - smooth} of 3 decisions on the way out cost you time and money.`;
+  $("setupLine").textContent = settled
+    ? `Decided how it ended. You were covered in ${coveredN} of 3 crises, and had somewhere to settle.`
+    : `Decided how it ended. You were covered in ${coveredN} of 3 crises, and on day 47 you were still a visitor with nowhere to stay.`;
+  $("gapTitle").textContent = gaps.length ? `You’re missing ${gaps.length} of 4` : "Your structure is in place";
+  const rows = [
+    ["second","A second passport","A second government that can get you out, and more borders open to you."],
+    ["residency","Residency in another country","Somewhere you already have the right to live, so you’re never just a visitor."],
+    ["bank","Money held in more than one country","Money that keeps working when one bank or currency stops."],
+    ["trust","A trust, foundation or holding structure","Keeps your assets protected and in order if you have to leave fast."]];
+  $("gapRows").innerHTML = rows.map(([k, n, w]) => `<div class="gap"><span>${n}<small>${w}</small></span><span class="tag ${S[k] ? "yes" : "bad"}">${S[k] ? "In place" : "Missing"}</span></div>`).join("");
+  const asides = [];
+  const forgot = ["second","residency","bank"].filter(k => owns(k) && !has(k)).map(k => byId[k].name.toLowerCase());
+  if (forgot.length) asides.push(`You have a ${forgot.join(" and a ")}, but left ${forgot.length > 1 ? "them" : "it"} at home. Under pressure, it happens.`);
+  const saved = ITEMS.filter(i => i.heart && has(i.id)).map(i => i.name.toLowerCase());
+  if (saved.length) asides.push(`You saved the ${saved.join(" and the ")}. Some things don’t show up in a score.`);
+  $("aside").hidden = !asides.length; $("aside").textContent = asides.join(" ");
+}
+
+/* ===== Wiring ===== */
+$("startBtn").onclick = startQuiz;
+$("qback").onclick = () => { if (qi){ qi--; renderQ(); } };
+$("goBtn").onclick = startPacking;
+$("sealBtn").onclick = trySeal;
+$("backBtn").onclick = () => { show("pack"); runClock(); };
+$("sealAnyway").onclick = sealed;
+$("againBtn").onclick = startQuiz;
+$("bookBtn").href = BOOK_URL;
+$("shareBtn").onclick = async () => {
+  const text = "Could you leave tonight? A five-minute game: 45 seconds to pack one bag, then three crises.";
+  try { if (navigator.share) await navigator.share({title:"Pack Your Plan B", text, url:location.href}); else { await navigator.clipboard.writeText(`${text} ${location.href}`); toast("Link copied."); } } catch(e){}
+};
+</script>
+</body>
+</html>
