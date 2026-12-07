@@ -241,9 +241,9 @@ section[hidden],[hidden]{display:none!important}
     <h1 class="display">Could you leave <span>tonight?</span></h1>
     <p class="lede">A crisis hits where you live. You have 45 seconds to pack one bag. Then you see whether it, and what you already have in place, would protect you and your family.</p>
     <ol class="steps">
-      <li><span><b>Six quick questions</b> about your passports, residency and money.</span></li>
+      <li><span><b>Seven quick questions</b> about your passports, residency, money and property.</span></li>
       <li><span><b>45 seconds to pack.</b> You can’t take everything.</span></li>
-      <li><span><b>Three crises test your choices,</b> then you try to leave.</span></li>
+      <li><span><b>Three crises test your choices,</b> then you see your result.</span></li>
     </ol>
     <div class="story">
       <div class="avatar" aria-hidden="true"></div>
@@ -369,8 +369,8 @@ section[hidden],[hidden]{display:none!important}
     </div>
     <div class="cta">
       <h3 class="display">Talk to us while things are calm</h3>
-      <p>A 45-minute Expert Session on your passports, residency, banking and tax, and a clear plan for what’s missing.</p>
-      <a class="btn btn-primary" id="bookBtn" href="#" target="_blank" rel="noopener">Book an Expert Session</a>
+      <p>A 30-minute session on your available back-ups: tax residency, bank accounts, second passport, residency and property, and what’s missing.</p>
+      <a class="btn btn-primary" id="bookBtn" href="#" target="_blank" rel="noopener">Book your 30-minute session</a>
       <button class="btn btn-ghost" id="shareBtn">Share the game</button>
       <button class="btn btn-ghost" id="againBtn">Play again</button>
     </div>
@@ -395,7 +395,7 @@ const ITEMS = [
   {id:"second", cat:0, w:1, owned:"second", name:"Second passport"},
   {id:"residency", cat:0, w:1, owned:"residency", name:"Residency card for another country"},
   {id:"bank", cat:0, w:1, owned:"bank", name:"Card for your bank abroad"},
-  {id:"keys", cat:0, w:1, owned:"residency", name:"Keys to your home abroad"},
+  {id:"keys", cat:0, w:1, owned:"home", name:"Keys to your home abroad"},
   {id:"passport", cat:1, w:1, name:"Your passport"},
   {id:"birth", cat:1, w:1, name:"Apostilled birth certificates"},
   {id:"police", cat:1, w:1, name:"Police clearance certificate"},
@@ -420,7 +420,7 @@ const ITEMS = [
   {id:"photos", cat:3, w:2, heart:true, name:"Family photo albums"}
 ];
 const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
-const STRUCT = {second:"a second passport", residency:"residency in another country", bank:"money held abroad"};
+const STRUCT = {second:"a second passport", residency:"residency in another country", bank:"money held abroad", property:"property in another country"};
 
 /* physical: you need the document in your hand, not just the right to it */
 const CRISES = [
@@ -453,7 +453,7 @@ const CRISES = [
    prec:"Lebanon. The pound lost more than 90% of its value after 2019.",
    exposed:"Your savings are held in one currency, in one country.",
    helps:{gold:1, rolex:1, ring:1, crypto:1, usd:1},
-   cover:["bank"], coveredLine:"Your savings are already in a stable currency abroad.", why:"Savings already held in a stable currency abroad."},
+   cover:["bank","property"], coveredLine:"Part of your wealth already sits outside the falling currency.", why:"Savings already held in a stable currency abroad."},
   {time:"DAY 14", head:"Roads only. Border queues: 3 days", body:"Land crossings stay open. Lines stretch for kilometres. You carry what you can carry.",
    prec:"Ukraine, 2022. Queues at western borders stretched for days.",
    exposed:"You can only go where your one passport lets you.",
@@ -485,16 +485,17 @@ const QUESTIONS = [
   {key:"residency", title:"Do you have the right to live in a second country?", sub:"A residency permit, golden visa or permanent residency outside the country you live in now.", opts:[["Yes",true],["No",false]]},
   {key:"sponsored", title:"Your residency where you live now is…", sub:"", opts:[["Tied to my employer",true],["Through my own company or investment",false],["I’m a citizen here",false]]},
   {key:"bank", title:"Where is your money held?", sub:"Bank accounts and investments.", opts:[["Mostly in one country",false],["Spread across two or more countries",true]]},
+  {key:"property", title:"Do you own property in another country?", sub:"A home or investment property outside the country you live in now.", opts:[["Yes",true],["No",false]]},
   {key:"trust", title:"Do you hold assets in a trust, foundation or holding company?", sub:"", opts:[["Yes",true],["No",false]]},
   {key:"kids", title:"Do you have children?", sub:"", opts:[["Yes",true],["No",false]]}
 ];
 
 /* ===== State ===== */
-let S = {}, qi = 0, packed = [], timeLeft, timerId, round, deck, coveredN, cp, cpResults, decisionId, settled, lookSeen;
+let S = {}, qi = 0, packed = [], timeLeft, timerId, round, deck, coveredN, cp, cpResults, decisionId, settled, lookSeen, bagGood = 0;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = id => document.getElementById(id);
 const used = () => packed.reduce((s, id) => s + byId[id].w, 0);
-const owns = k => !!S[k];
+const owns = k => k === "home" ? !!(S.residency || S.property) : !!S[k];
 const has = id => packed.includes(id);
 const shelfItems = () => ITEMS.filter(i => (!i.owned || owns(i.owned)) && (!i.kids || S.kids));
 
@@ -507,7 +508,7 @@ function toast(msg){
   const t = $("toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400);
 }
-const STAGES = ["Crisis 1","Crisis 2","Crisis 3","Get out","Get in","Settle"];
+const STAGES = ["Crisis 1","Crisis 2","Crisis 3","Your result"];
 function journey(el, at){
   $(el).innerHTML = STAGES.map((s, i) => `<div class="${i < at ? "done" : i === at ? "now" : ""}"><i></i><span>${s}</span></div>`).join("");
 }
@@ -587,7 +588,7 @@ function runClock(){
   }, 1000);
 }
 function startPacking(){
-  packed = []; coveredN = 0; cpResults = []; settled = false; lookSeen = false;
+  packed = []; coveredN = 0; bagGood = 0; cpResults = []; settled = false; lookSeen = false;
   const pool = CRISES.map((c, i) => [c, i]).filter(([c]) => (c.needs !== "sponsored" || S.sponsored) && (c.needs !== "kids" || S.kids));
   deck = pool.sort(() => Math.random() - .5).slice(0, 3).sort((a, b) => a[1] - b[1]).map(x => x[0]);
   buildShelf(); renderBag(); show("pack");
@@ -627,6 +628,7 @@ function showCrisis(){
   const helped = packed.filter(id => c.helps[id] || (c.cover.includes(id) && owns(id)));
   const idle = packed.filter(id => !helped.includes(id));
   const cs = coverState(c), st = $("stamp");
+  if (helped.length >= 3) bagGood++;
   let why;
   if (cs.state === "covered"){
     st.textContent = "Covered"; st.className = "stamp step ok"; coveredN++;
@@ -673,7 +675,7 @@ function revealCrisis(word, kind){
 function showVerdict(){
   crisisPhase = 2; $("crisis").classList.remove("p1");
   const btn = $("nextBtn"); btn.disabled = true;
-  btn.textContent = round < 2 ? "Next crisis" : "Continue";
+  btn.textContent = round < 2 ? "Next crisis" : "See your result";
   const later = [...document.querySelectorAll("#crisis .step")].filter(el => !el.closest("#phase1") && !el.closest("[hidden]"));
   const fl = $("flash");
   let done = false;
@@ -696,7 +698,7 @@ $("nextBtn").onclick = () => {
   if (crisisPhase === 1){ showVerdict(); return; }
   round++;
   if (round < 3) showCrisis();
-  else interlude(3, "Two weeks in", "Time to leave.", `Now you try to leave, in three steps: get out of the country, get through immigration, and find somewhere to live. You have ${DECISION_SECONDS} seconds to decide each one.`, JEREMY.leaving, "Start leaving", startEscape);
+  else showResult();
 };
 
 /* ===== Leaving ===== */
@@ -765,20 +767,19 @@ function resolve([ok, head, sub], c){
 /* ===== Result ===== */
 function showResult(){
   show("result");
-  const box = $("verdictBox"), gaps = ["second","residency","bank","trust"].filter(k => !owns(k));
-  if (settled && coveredN >= 2){ box.className = "verdict good"; $("verdictTitle").textContent = "Well prepared."; }
-  else if (settled || coveredN >= 1){ box.className = "verdict mid"; $("verdictTitle").textContent = "Partly ready."; }
+  const KEYS = ["second","residency","bank","property","trust"];
+  const box = $("verdictBox"), gaps = KEYS.filter(k => !S[k]);
+  if (coveredN >= 2 && gaps.length <= 2){ box.className = "verdict good"; $("verdictTitle").textContent = "Well prepared."; }
+  else if (coveredN >= 1 || gaps.length <= 3){ box.className = "verdict mid"; $("verdictTitle").textContent = "Partly ready."; }
   else { box.className = "verdict"; $("verdictTitle").textContent = "Not ready yet."; }
-  const smooth = cpResults.filter(Boolean).length;
-  $("bagLine").textContent = smooth >= 2 ? `Got you through the first days. ${smooth} of 3 decisions on the way out went smoothly.` : `Got you through some of it, but ${3 - smooth} of 3 decisions on the way out cost you time and money.`;
-  $("setupLine").textContent = settled
-    ? `Decided how it ended. You were covered in ${coveredN} of 3 crises, and had somewhere to settle.`
-    : `Decided how it ended. You were covered in ${coveredN} of 3 crises, and on day 47 you were still a visitor with nowhere to stay.`;
-  $("gapTitle").textContent = gaps.length ? `You’re missing ${gaps.length} of 4` : "Your structure is in place";
+  $("bagLine").textContent = bagGood >= 2 ? `Got you through the first days. It held up well in ${bagGood} of 3 crises.` : `Helped a little, but in ${3 - bagGood} of 3 crises it wasn’t enough on its own.`;
+  $("setupLine").textContent = coveredN ? `This is what really protected you. You were covered in ${coveredN} of 3 crises because of what you set up in advance.` : `Nothing you set up in advance covered these crises. That’s the part a bag can’t fix.`;
+  $("gapTitle").textContent = gaps.length ? `You’re missing ${gaps.length} of 5` : "Your structure is in place";
   const rows = [
     ["second","A second passport","A second government that can get you out, and more borders open to you."],
     ["residency","Residency in another country","Somewhere you already have the right to live, so you’re never just a visitor."],
     ["bank","Money held in more than one country","Money that keeps working when one bank or currency stops."],
+    ["property","Property in another country","A home to go to, and wealth held outside one country and currency."],
     ["trust","A trust, foundation or holding structure","Keeps your assets protected and in order if you have to leave fast."]];
   $("gapRows").innerHTML = rows.map(([k, n, w]) => `<div class="gap"><span>${n}<small>${w}</small></span><span class="tag ${S[k] ? "yes" : "bad"}">${S[k] ? "In place" : "Missing"}</span></div>`).join("");
   const asides = [];
@@ -791,9 +792,10 @@ function showResult(){
     second:"Second passport options that fit your situation, with timelines and starting costs",
     residency:"Where you could secure residency in another country, and how long it takes",
     bank:"How to hold money in more than one country, and where to start",
+    property:"Where buying property abroad makes sense, and whether it can also bring residency",
     trust:"Whether a trust, foundation or holding structure makes sense for you"
   };
-  const missing = ["second","residency","bank","trust"].filter(k => !S[k]);
+  const missing = ["second","residency","bank","property","trust"].filter(k => !S[k]);
   const lines = missing.map(k => REPORT_LINES[k]);
   if (S.kids) lines.push("What each option means for your children");
   if (!missing.length) lines.unshift("A check on whether your current setup still holds as the rules change");
@@ -821,8 +823,8 @@ function reportPayload(){
     firstname: $("rName").value.trim(), email: $("rEmail").value.trim(), phone: $("rPhone").value.trim(),
     consent: $("rConsent").checked,
     has_second_passport: !!S.second, has_second_residency: !!S.residency, residency_employer_sponsored: !!S.sponsored,
-    money_in_multiple_countries: !!S.bank, has_trust_or_holding: !!S.trust, has_children: !!S.kids,
-    result: $("verdictTitle").textContent, crises_covered: coveredN, settled: settled,
+    money_in_multiple_countries: !!S.bank, has_trust_or_holding: !!S.trust, has_property_abroad: !!S.property, has_children: !!S.kids,
+    result: $("verdictTitle").textContent, crises_covered: coveredN,
     packed: packed.join(", "), source: "Pack Your Plan B game"
   };
 }
@@ -838,7 +840,7 @@ $("reportForm").onsubmit = e => {
   console.log("Report sign-up (not sent yet):", p);
   $("reportForm").hidden = true;
   const d = $("rDone"); d.hidden = false;
-  d.innerHTML = `<b>Thanks, ${p.firstname.replace(/[<>&"]/g, "")}.</b> Personal reports are launching soon, and we’ll be in touch. In the meantime, you can book an Expert Session below.`;
+  d.innerHTML = `<b>Thanks, ${p.firstname.replace(/[<>&"]/g, "")}.</b> Personal reports are launching soon, and we’ll be in touch. In the meantime, you can book a 30-minute session below.`;
 };
 $("shareBtn").onclick = async () => {
   const text = "Could you leave tonight? A five-minute game: 45 seconds to pack one bag, then three crises.";
