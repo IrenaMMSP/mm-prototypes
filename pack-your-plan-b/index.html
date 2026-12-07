@@ -130,7 +130,11 @@ section[hidden],[hidden]{display:none!important}
 /* crisis */
 .news{background:var(--news);color:var(--news-ink);border-radius:14px;overflow:hidden;margin-bottom:16px;animation:drop .5s cubic-bezier(.2,.7,.2,1)}
 @keyframes drop{from{transform:translateY(-14px);opacity:0}}
-#crisis.p1 #stamp,#crisis.p1 #exposeBox{display:none}
+#crisis.p1 #stamp,#crisis.p1 #exposeBox,#crisis.p1 #okBox{display:none}
+.okbox{border:1.5px solid var(--good);border-radius:14px;padding:16px;margin-bottom:18px}
+.okbox h4{font-family:Anton,Impact,sans-serif;text-transform:uppercase;color:var(--good);font-size:24px;line-height:1;margin:0 0 8px;font-weight:400}
+.okbox p{margin:0;font-weight:600}
+.okbox .sub{font-weight:400;margin-top:10px;font-size:14.5px}
 .news-img{aspect-ratio:16/9;background:#222 center/cover no-repeat;position:relative}
 .news-img.tall{aspect-ratio:4/5;overflow:hidden}
 .news-img video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
@@ -315,6 +319,7 @@ section[hidden],[hidden]{display:none!important}
     </div>
     <span class="stamp step" id="stamp"></span>
     <div class="alert" id="exposeBox"><h4 class="redh step">Where you’re exposed</h4><p class="step" id="exposedLine"></p><p class="sub step" id="fixLine"></p></div>
+    <div class="okbox" id="okBox" hidden><h4 class="step">Why you’re covered</h4><p class="step" id="okLine"></p><p class="sub step" id="okSub"></p></div>
     <button class="btn btn-primary" id="nextBtn" disabled>Next</button>
   </section>
 
@@ -642,6 +647,11 @@ function showCrisis(){
   if (idle.length) pills += `<p class="plabel">Didn’t help here</p><div class="pills">${idle.map(id => `<span class="pill no">${byId[id].name}</span>`).join("")}</div>`;
   $("pillWrap").innerHTML = pills;
   $("exposeBox").hidden = cs.state === "covered";
+  $("okBox").hidden = cs.state !== "covered";
+  if (cs.state === "covered"){
+    $("okLine").textContent = `You have ${STRUCT[cs.k]}. ${c.coveredLine}`;
+    $("okSub").textContent = `This is what you set up before tonight. ${c.why}`;
+  }
   $("exposedLine").textContent = c.exposed;
   const avail = shelfItems().map(i => i.id);
   const left = Object.keys(c.helps).filter(id => !has(id) && avail.includes(id)).slice(0, 4).map(id => byId[id].name.toLowerCase());
