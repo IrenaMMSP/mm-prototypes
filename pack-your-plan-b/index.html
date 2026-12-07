@@ -132,6 +132,8 @@ section[hidden],[hidden]{display:none!important}
 @keyframes drop{from{transform:translateY(-14px);opacity:0}}
 #crisis.p1 #stamp,#crisis.p1 #exposeBox{display:none}
 .news-img{aspect-ratio:16/9;background:#222 center/cover no-repeat;position:relative}
+.news-img.tall{aspect-ratio:4/5;overflow:hidden}
+.news-img video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .news-img::after{content:"Illustrative image";position:absolute;right:8px;bottom:6px;font-size:10px;color:rgba(255,255,255,.75);letter-spacing:.04em}
 .news-top{display:flex;justify-content:space-between;background:var(--alert);color:#fff;padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.14em}
 .news-body{padding:16px 16px 18px}
@@ -428,7 +430,13 @@ const CRISES = [
 const LOOK = {passport:"Still on the desk.", carkeys:"On the kitchen counter.", phone:"Charging by the bed.", laptop:"Your whole work life is on it.", gold:"Heavy, but it’s gold.", handbag:"You paid a lot for it.", ring:"It’s been in the family for generations.", photos:"You can’t replace them.", second:"In the drawer.", residency:"In the drawer.", bank:"In your other wallet.", usd:"Still in the safe.", meds:"In the bathroom cabinet.", birth:"In the filing cabinet.", statements:"In the filing cabinet."};
 
 /* Crisis images: paste an image URL (or data URI) for each key. Empty = no image. */
-const IMAGES = {airspace:"", banks:"", seized:"", visa:"", child:"", currency:"", border:""};
+const IMAGES = {airspace:"media/airspace.mp4", banks:"media/banks.mp4", seized:"media/seized.mp4", visa:"media/visa.mp4", child:"media/child.mp4", currency:"media/currency.mp4", border:"media/border.mp4"};
+function mediaFor(k){
+  const m = IMAGES[k];
+  if (!m) return "";
+  if (m.startsWith("data:video") || /\.(mp4|webm)$/.test(m)) return `<div class="news-img tall"><video src="${m}" autoplay muted loop playsinline preload="auto"></video></div>`;
+  return `<div class="news-img" style="background-image:url('${m}')"></div>`;
+}
 ["airspace","banks","seized","visa","child","currency","border"].forEach((k, i) => CRISES[i].key = k);
 
 /* Jeremy's lines, taken from his own voice notes */
@@ -580,7 +588,7 @@ function coverState(c){
 function showCrisis(){
   show("crisis"); journey("crJourney", round);
   const c = deck[round];
-  $("newsWrap").innerHTML = `<article class="news"><div class="news-top"><span>BREAKING</span><span>${c.time}</span></div>${IMAGES[c.key] ? `<div class="news-img" style="background-image:url('${IMAGES[c.key]}')"></div>` : ""}
+  $("newsWrap").innerHTML = `<article class="news"><div class="news-top"><span>BREAKING</span><span>${c.time}</span></div>${mediaFor(c.key)}
     <div class="news-body"><h3 class="display">${c.head}</h3><p>${c.body}</p><p class="prec"><b>It has happened before</b>${c.prec}</p></div></article>`;
   const helped = packed.filter(id => c.helps[id] || (c.cover.includes(id) && owns(id)));
   const idle = packed.filter(id => !helped.includes(id));
