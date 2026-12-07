@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, credible library page matching the new site
+   IDEA a shelf of printed playbooks, each with its own cover
+   PICTURE six drawn guide covers, the shelf itself
+   COLOUR white, sand band, navy ink, MM red; covers in navy, red and sand
+   TYPE Newsreader 400 + Inter
+   LAYOUT hero with three covers fanned on the right; sand band with filter chips and a 3-column card grid; talk-it-through band; footer */
+:root{color-scheme:light;--sand:#F6F1EA;--sand2:#EFE7DC;--ink:#0B1F3A;--mute:#5C5C5C;--line:#E6DED2;--red:#D42A22;--red2:#B8231C;--navy2:#16325C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.eyebrow{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(40px,6vw,60px);line-height:1.06;letter-spacing:-.01em;margin:0 0 16px}
+h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(28px,3.5vw,36px);line-height:1.15;margin:0 0 8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:56px 48px}
+.lede{margin:0;font-size:19px;color:#4A4A4A;max-width:52ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:600}
+.fan{position:relative;height:340px}
+.fan .cover{position:absolute;width:190px;top:20px;box-shadow:0 18px 40px rgba(11,31,58,.18)}
+.fan .cover:nth-child(1){left:6%;transform:rotate(-8deg)}
+.fan .cover:nth-child(2){left:30%;top:0;z-index:2}
+.fan .cover:nth-child(3){left:54%;transform:rotate(7deg)}
+.cover{aspect-ratio:3/4;border-radius:4px 8px 8px 4px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:rgba(0,0,0,.18)}
+.cover .k{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.cover .t{font-family:Newsreader,Georgia,serif;font-size:21px;line-height:1.1}
+.cover .m{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600;letter-spacing:.06em;opacity:.85}
+.cover svg.art{position:absolute;right:-18px;bottom:30px;width:110px;height:110px;opacity:.22}
+.c-navy{background:var(--ink);color:#fff}
+.c-red{background:var(--red);color:#fff}
+.c-sand{background:var(--sand2);color:var(--ink)}
+.c-blue{background:var(--navy2);color:#fff}
+.band{background:var(--sand);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:48px 64px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+.head p{margin:0;color:#4A4A4A}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:500;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:22px;align-items:start}
+.g .cover{padding:10px 9px}
+.g .cover .t{font-size:15px}
+.g .cover .k,.g .cover .m{font-size:7px}
+.g .cover svg.art{width:60px;height:60px;right:-10px;bottom:18px}
+.type{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.g h3{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:22px;line-height:1.15;margin:4px 0 8px}
+.g p{margin:0;font-size:15px;color:#4A4A4A}
+.g .meta{font-size:13px;color:var(--mute);margin-top:8px}
+.get{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:600;font-size:15px;padding:12px 20px;min-height:46px;border-radius:4px;border:1px solid var(--red);background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.btn:hover{background:var(--red2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.get input{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:4px;flex:1 1 180px}
+.ok{font-size:14px;color:#2F6B4F;font-weight:500}
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:56px}
+.talk>div{border-top:2px solid var(--ink);padding-top:16px}
+.talk>div.first{border-top-color:var(--red)}
+.talk p{color:#4A4A4A;margin:6px 0 16px}
+.talk b{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:24px}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-block:36px 24px}.fan{height:240px}.fan .cover{width:140px}.grid{grid-template-columns:minmax(0,1fr)}.talk{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<section class="wrap hero">
+<div>
+<p class="eyebrow">Free guides</p>
+<h1>Plan B starts here.</h1>
+<p class="lede">Six guides on tax residency, banking, retiring abroad, EU residency, citizenship by investment and digital nomad visas. Written by the advisors who handle these cases every week. Free, sent to your inbox.</p>
+<div class="facts"><span><b>6 guides</b>, free</span><span><b>Written by</b> Savory &amp; Partners advisors</span><span><b>Sent</b> by email</span></div>
+</div>
+<div class="fan" id="fan" aria-hidden="true"></div>
+</section>
+<section class="band"><div class="wrap">
+<div class="head"><div><h2>The six</h2><p>Pick a topic, or start with the Tax Residency Playbook. It's the one most people need first.</p></div>
+<div class="chips" id="chips" role="group" aria-label="Filter guides"></div></div>
+<div class="grid" id="grid"></div>
+</div></section>
+<section class="wrap talk">
+<div class="first"><b>Want every guide?</b><p>Members get the full library, plus the Mobility Risk Audit report and every episode two days early.</p><a class="btn" href="#" data-go="join">Join for $20 a month</a></div>
+<div><b>Not sure where you stand?</b><p>Take the free Mobility Risk Audit. Five minutes, seven areas, your top three risks.</p><a class="btn ghost" href="#" data-go="audit">Start the audit</a></div>
+<div><b>Rather talk it through?</b><p>A 30-minute session with an advisor, on your situation. Or message us on WhatsApp.</p><a class="btn ghost" href="#" onclick="return false">Book an Expert Session</a></div>
+</section>
+<footer id="minute" style="background: #0B1F3A; color: #FFFFFF; border-top: 4px solid #D42A22">
+<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 32px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-end">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 34px">The Millionaire Migrants Minute</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #C9D3E1">One minute, once a week: what changed in the economy, tax and residency, and what to do about it.</p>
+</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 8px">
+<label for="brief-email" style="font-size: 14px; color: #C9D3E1">Email address</label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<input id="brief-email" type="email" placeholder="you@example.com" style="flex: 1 1 220px; font: inherit; font-size: 16px; padding: 14px 16px; border: 1px solid #3A527A; border-radius: 4px; background: #16325C; color: #FFFFFF">
+<button type="button" class="sub" style="font: inherit; font-size: 16px; font-weight: 600; padding: 14px 22px; min-height: 48px; border-radius: 4px; cursor: pointer; border: 1px solid #D42A22; background: #D42A22; color: #FFFFFF">Subscribe</button>
+</div>
+</div>
+</div>
+<div style="border-top: 1px solid #24406B; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-size: 14px; color: #C9D3E1">
+<div style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="3" r="1.6" fill="#FFFFFF" stroke="none"></circle><path d="M4 26L10 8L16 26"></path><path d="M12 26L18 8L24 26"></path><path d="M9 26L14 13L19 26"></path></svg><span style="font-family: Newsreader, Georgia, serif; font-size: 17px; color: #FFFFFF">Millionaire Migrants</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px"><a href="#episodes" style="color: #FFFFFF; text-decoration: none">Episodes</a><a href="#featured" style="color: #FFFFFF; text-decoration: none">Collaborations</a><a href="#" data-go="join" style="color: #FFFFFF; text-decoration: none">Membership</a><a href="#" data-go="inner-circle" style="color: #FFFFFF; text-decoration: none">Inner Circle</a><a href="#partner" style="color: #FFFFFF; text-decoration: none">Partner with us</a><a href="#contact" style="color: #FFFFFF; text-decoration: none">Contact</a></div>
+<p style="margin: 0; width: 100%">General information only, not tax, legal or investment advice.</p>
+</div>
+</div>
+</footer>
+<script>
+{
+const ART={tax:'<path d="M20 80h60M30 80V40M50 80V40M70 80V40M15 40l35-22 35 22z" fill="none" stroke="currentColor" stroke-width="5"/>',bank:'<rect x="15" y="30" width="70" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="5"/><path d="M15 44h70M25 62h20" stroke="currentColor" stroke-width="5"/>',sun:'<circle cx="50" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="5"/><path d="M50 14v12M50 74v12M14 50h12M74 50h12M24 24l8 8M68 68l8 8M76 24l-8 8M32 68l-8 8" stroke="currentColor" stroke-width="5"/>',eu:'<g fill="currentColor">'+Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2;return`<circle cx="${50+30*Math.cos(a)}" cy="${50+30*Math.sin(a)}" r="5"/>`}).join('')+'</g>',pass:'<rect x="25" y="14" width="50" height="72" rx="6" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="44" r="12" fill="none" stroke="currentColor" stroke-width="5"/><path d="M38 70h24" stroke="currentColor" stroke-width="5"/>',lap:'<rect x="20" y="24" width="60" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="5"/><path d="M10 74h80" stroke="currentColor" stroke-width="5"/>'};
+const G=[
+{t:'The Tax Residency Playbook',ty:'Playbook',top:'Tax',c:'c-navy',a:'tax',d:'For anyone planning a move abroad who wants to stop being taxed by their home country. Includes a checklist for the ties you still have.',m:'Checklist included'},
+{t:'How to Open an Offshore Bank Account',ty:'Guide',top:'Banking',c:'c-red',a:'bank',d:'How to choose the country and the bank, and what to expect when you apply.',m:'Step by step'},
+{t:'The Retire Abroad Playbook',ty:'Playbook',top:'Living abroad',c:'c-sand',a:'sun',d:'Twelve countries ranked for retirement: visa rules, healthcare and the risks to know.',m:'12 countries ranked'},
+{t:'The EU Residency Guide',ty:'Guide',top:'Residency',c:'c-blue',a:'eu',d:'How the main routes to EU residency compare, and what to weigh before you choose a country.',m:'Routes compared'},
+{t:'The Citizenship by Investment Guide',ty:'Guide',top:'Citizenship',c:'c-navy',a:'pass',d:'How these programs work, how they compare, and what to check before you apply.',m:'Programs compared'},
+{t:'The Digital Nomad Visa Guide',ty:'Guide',top:'Living abroad',c:'c-red',a:'lap',d:'For remote workers comparing digital nomad visas, including what each one means for your tax.',m:'Tax effects included'}];
+const cover=g=>`<div class="cover ${g.c}"><span class="k">${g.ty}</span><svg class="art" viewBox="0 0 100 100" aria-hidden="true">${ART[g.a]}</svg><span class="t">${g.t}</span><span class="m">Millionaire Migrants</span></div>`;
+document.getElementById('fan').innerHTML=[G[2],G[0],G[1]].map(cover).join('');
+const tops=['All',...new Set(G.map(g=>g.top))];let cur='All';const open={};
+function draw(){
+document.getElementById('chips').innerHTML=tops.map(t=>`<button class="chip" aria-pressed="${t===cur}" data-t="${t}">${t}</button>`).join('');
+document.getElementById('grid').innerHTML=G.map((g,i)=>cur!=='All'&&g.top!==cur?'':`<article class="g">${cover(g)}<div><span class="type">${g.ty} · ${g.top}</span><h3>${g.t}</h3><p>${g.d}</p><div class="meta">${g.m} · PDF</div></div><div class="get">${open[i]==='done'?`<span class="ok">Prototype: in the live site the guide is emailed and you join The Minute.</span>`:open[i]?`<label class="small" for="e${i}" style="position:absolute;left:-9999px">Email address</label><input id="e${i}" type="email" placeholder="you@example.com"><button class="btn" data-send="${i}">Send it</button>`:`<button class="btn" data-open="${i}">Get the guide</button>`}</div></article>`).join('');}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-t]');if(c){cur=c.dataset.t;draw();return}
+const o=e.target.closest('[data-open]');if(o){open[o.dataset.open]=1;draw();const inp=document.getElementById('e'+o.dataset.open);inp&&inp.focus();return}
+const s=e.target.closest('[data-send]');if(s){const inp=document.getElementById('e'+s.dataset.send);if(!inp.value.includes('@')){inp.focus();inp.style.borderColor='#D42A22';return}open[s.dataset.send]='done';draw()}});
+draw();
+}
+</script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();try{parent.postMessage({mmGo:a.getAttribute("data-go")},"*")}catch(x){}});</script>
+</body></html>
