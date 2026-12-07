@@ -206,6 +206,20 @@ section[hidden],[hidden]{display:none!important}
 .flash.fail{background:var(--alert)} .flash.ok{background:var(--good)} .flash.barely{background:#CBA978} .flash.barely span{color:#16130F}
 .step{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .step.show{opacity:1;transform:none}
+.report{border:1.5px solid var(--gold);border-radius:16px;padding:18px 16px;margin-bottom:18px}
+.report h3{font-size:28px;margin:0 0 8px}
+.rlead{margin:0 0 6px;font-size:15px}
+.rlist{margin:0 0 16px;padding-left:18px;font-size:15px}
+.rlist li{margin:4px 0}
+.report form{display:grid;gap:10px}
+.report label{display:grid;gap:4px;font-size:13.5px;font-weight:600}
+.report label span{font-weight:400;color:var(--muted)}
+.report input[type=text],.report input[type=email],.report input[type=tel]{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.report .consent{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13.5px;color:var(--muted)}
+.report .consent input{margin-top:3px}
+.rerr{margin:0;color:var(--alert);font-size:14px;font-weight:600}
+.rdone{font-size:15px}
+.rdone b{font-weight:700}
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;max-width:min(90vw,26rem);text-align:center;z-index:20}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -323,6 +337,21 @@ section[hidden],[hidden]{display:none!important}
     <div class="gaps">
       <h3 class="display" id="gapTitle"></h3>
       <div id="gapRows"></div>
+    </div>
+    <div class="report" id="report">
+      <p class="kicker">Free personal report</p>
+      <h3 class="display" id="reportTitle">Get your Plan B report</h3>
+      <p class="rlead">Based on your answers, we’ll send you:</p>
+      <ul class="rlist" id="reportList"></ul>
+      <form id="reportForm" novalidate>
+        <label>First name<input type="text" id="rName" autocomplete="given-name" required></label>
+        <label>Email<input type="email" id="rEmail" autocomplete="email" required></label>
+        <label>WhatsApp (optional)<input type="tel" id="rPhone" autocomplete="tel"></label>
+        <label class="consent"><input type="checkbox" id="rConsent"> I agree to Millionaire Migrants contacting me about my report.</label>
+        <p class="rerr" id="rErr" hidden></p>
+        <button class="btn btn-primary" type="submit">Send me my report</button>
+      </form>
+      <div class="rdone" id="rDone" hidden></div>
     </div>
     <div class="split">
       <div><p class="h">What your bag did</p><p id="bagLine"></p></div>
@@ -748,6 +777,20 @@ function showResult(){
   const saved = ITEMS.filter(i => i.heart && has(i.id)).map(i => i.name.toLowerCase());
   if (saved.length) asides.push(`You saved the ${saved.join(" and the ")}. Some things don’t show up in a score.`);
   $("aside").hidden = !asides.length; $("aside").textContent = asides.join(" ");
+  const REPORT_LINES = {
+    second:"Second passport options that fit your situation, with timelines and starting costs",
+    residency:"Where you could secure residency in another country, and how long it takes",
+    bank:"How to hold money in more than one country, and where to start",
+    trust:"Whether a trust, foundation or holding structure makes sense for you"
+  };
+  const missing = ["second","residency","bank","trust"].filter(k => !S[k]);
+  const lines = missing.map(k => REPORT_LINES[k]);
+  if (S.kids) lines.push("What each option means for your children");
+  if (!missing.length) lines.unshift("A check on whether your current setup still holds as the rules change");
+  lines.push("A clear next step for your situation");
+  $("reportList").innerHTML = lines.map(l => `<li>${l}</li>`).join("");
+  $("reportTitle").textContent = missing.length ? `What to do about your ${missing.length} gap${missing.length > 1 ? "s" : ""}` : "Stress-test your Plan B";
+  $("reportForm").hidden = false; $("reportForm").reset(); $("rDone").hidden = true; $("rErr").hidden = true;
 }
 
 /* ===== Wiring ===== */
@@ -759,6 +802,34 @@ $("backBtn").onclick = () => { show("pack"); runClock(); };
 $("sealAnyway").onclick = sealed;
 $("againBtn").onclick = startQuiz;
 $("bookBtn").href = BOOK_URL;
+
+/* ===== Report sign-up =====
+   Not connected yet. To connect to HubSpot, send reportPayload() from the submit handler below.
+   It holds the contact details plus the player's answers, bag and result for the sales team. */
+function reportPayload(){
+  return {
+    firstname: $("rName").value.trim(), email: $("rEmail").value.trim(), phone: $("rPhone").value.trim(),
+    consent: $("rConsent").checked,
+    has_second_passport: !!S.second, has_second_residency: !!S.residency, residency_employer_sponsored: !!S.sponsored,
+    money_in_multiple_countries: !!S.bank, has_trust_or_holding: !!S.trust, has_children: !!S.kids,
+    result: $("verdictTitle").textContent, crises_covered: coveredN, settled: settled,
+    packed: packed.join(", "), source: "Pack Your Plan B game"
+  };
+}
+$("reportForm").onsubmit = e => {
+  e.preventDefault();
+  const err = $("rErr"), p = reportPayload();
+  let msg = "";
+  if (!p.firstname) msg = "Please add your first name.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) msg = "Please add a valid email address.";
+  else if (!p.consent) msg = "Please tick the box so we can send you the report.";
+  err.textContent = msg; err.hidden = !msg;
+  if (msg) return;
+  console.log("Report sign-up (not sent yet):", p);
+  $("reportForm").hidden = true;
+  const d = $("rDone"); d.hidden = false;
+  d.innerHTML = `<b>Thanks, ${p.firstname.replace(/[<>&"]/g, "")}.</b> Personal reports are launching soon, and we’ll be in touch. In the meantime, you can book an Expert Session below.`;
+};
 $("shareBtn").onclick = async () => {
   const text = "Could you leave tonight? A five-minute game: 45 seconds to pack one bag, then three crises.";
   try { if (navigator.share) await navigator.share({title:"Pack Your Plan B", text, url:location.href}); else { await navigator.clipboard.writeText(`${text} ${location.href}`); toast("Link copied."); } } catch(e){}
