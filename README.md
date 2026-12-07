@@ -1,6 +1,6 @@
 # mm-prototypes
 Millionaire Migrants prototypes
 
-- `website/` - website prototype (home, Mobility Risk Audit, game, membership, Inner Circle)
+- `website/` - website prototype (home, Mobility Risk Audit, game, guides, Minute, membership)
 - `pack-your-plan-b/` - Pack Your Plan B go-bag game
 - `membership-whiteboard/` - MM membership flow whiteboard ($20 tier and Inner Circle)
