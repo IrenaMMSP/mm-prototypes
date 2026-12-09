@@ -403,7 +403,7 @@ section[hidden],[hidden]{display:none!important}
 
 <script>
 /* ===== Settings ===== */
-const BOOK_URL = "https://millionairemigrant.com";
+const BOOK_URL = "https://form.jotform.com/263421608390051";
 const GAME_SECONDS = 45;
 const CAPACITY = 8;
 const DECISION_SECONDS = 20;
@@ -840,7 +840,25 @@ $("sealBtn").onclick = trySeal;
 $("backBtn").onclick = () => { show("pack"); runClock(); };
 $("sealAnyway").onclick = sealed;
 $("againBtn").onclick = startQuiz;
+/* Booking: open the short Jotform with everything the game already knows pre-filled */
+function bookingUrl(){
+  const yn = v => v ? "Yes" : "No";
+  const NAMES = {second:"Second passport", residency:"Residency in another country", bank:"Money in more than one country", property:"Backup investment", trust:"Trust or holding structure"};
+  const missing = Object.keys(NAMES).filter(k => !S[k]).map(k => NAMES[k]);
+  const q = {
+    has_second_passport: yn(S.second), has_second_residency: yn(S.residency), residency_employer_sponsored: yn(S.sponsored),
+    money_in_multiple_countries: yn(S.bank), investments_diversified: yn(S.property), has_trust_or_holding: yn(S.trust),
+    has_children: yn(S.kids), game_result: ($("verdictTitle").textContent || "").replace(/\.$/, ""),
+    crises_covered: `${coveredN || 0} of 3`, missing_items: missing.length ? missing.join(", ") : "None", source: "Pack Your Plan B game"
+  };
+  const n = $("rName").value.trim(), e = $("rEmail").value.trim(), ph = $("rPhone").value.trim();
+  if (n) q["name[first]"] = n;
+  if (e) q.email = e;
+  if (ph) q["phoneNumber[full]"] = ph;
+  return BOOK_URL + "?" + Object.entries(q).map(([k, v]) => encodeURIComponent(k).replace(/%5B/g, "[").replace(/%5D/g, "]") + "=" + encodeURIComponent(v)).join("&");
+}
 $("bookBtn").href = BOOK_URL;
+$("bookBtn").addEventListener("click", () => { $("bookBtn").href = bookingUrl(); });
 
 /* ===== Report sign-up =====
    Not connected yet. To connect to HubSpot, send reportPayload() from the submit handler below.
