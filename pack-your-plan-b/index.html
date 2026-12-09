@@ -854,7 +854,7 @@ function bookingUrl(){
   const n = $("rName").value.trim(), e = $("rEmail").value.trim(), ph = $("rPhone").value.trim();
   if (n) q["name[first]"] = n;
   if (e) q.email = e;
-  if (ph) q["phoneNumber[full]"] = ph;
+  if (ph) q["phoneNumber[phone]"] = ph;
   return BOOK_URL + "?" + Object.entries(q).map(([k, v]) => encodeURIComponent(k).replace(/%5B/g, "[").replace(/%5D/g, "]") + "=" + encodeURIComponent(v)).join("&");
 }
 $("bookBtn").href = BOOK_URL;
