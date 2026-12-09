@@ -5,3 +5,4 @@ Millionaire Migrants prototypes
 - `pack-your-plan-b/` - Pack Your Plan B go-bag game
 - `membership-whiteboard/` - MM membership flow whiteboard ($20 tier and Inner Circle)
 - `colour-options/` - the full website with a colour panel, for choosing the brand colours
+- `brand-directions/` - five creative brand directions for the new look
