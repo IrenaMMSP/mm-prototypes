@@ -380,11 +380,6 @@ section[hidden],[hidden]{display:none!important}
       <div class="avatar" aria-hidden="true"></div>
       <blockquote>“Feeling stressed? So was I, and I do this for a living. You don’t have to make these decisions alone. Talk to us while things are calm.”<cite>Jeremy Savory, CEO</cite></blockquote>
     </div>
-    <div class="split">
-      <div><p class="h">What your bag did</p><p id="bagLine"></p></div>
-      <div><p class="h">What your setup did</p><p id="setupLine"></p></div>
-    </div>
-    <p class="aside" id="aside" hidden></p>
     <div class="cta">
       <button class="btn btn-ghost" id="shareBtn">Share the game</button>
       <button class="btn btn-ghost" id="againBtn">Play again</button>
@@ -793,8 +788,6 @@ function showResult(){
   if (coveredN >= 2 && gaps.length <= 2){ box.className = "verdict good"; $("verdictTitle").textContent = "Well prepared."; }
   else if (coveredN >= 1 || gaps.length <= 3){ box.className = "verdict mid"; $("verdictTitle").textContent = "Partly ready."; }
   else { box.className = "verdict"; $("verdictTitle").textContent = "Not ready yet."; }
-  $("bagLine").textContent = bagGood >= 2 ? `Got you through the first days. It held up well in ${bagGood} of 3 crises.` : `Helped a little, but in ${3 - bagGood} of 3 crises it wasn’t enough on its own.`;
-  $("setupLine").textContent = coveredN ? `This is what really protected you. You were covered in ${coveredN} of 3 crises because of what you set up in advance.` : `Nothing you set up in advance covered these crises. That’s the part a bag can’t fix.`;
   $("gapTitle").textContent = gaps.length ? `You’re missing ${gaps.length} of 5` : "Your structure is in place";
   const rows = [
     ["second","A second passport","A second government that can get you out, and more borders open to you."],
@@ -803,12 +796,6 @@ function showResult(){
     ["property","A backup investment","Wealth spread beyond one asset, like property abroad, so one crash can’t wipe you out."],
     ["trust","A trust, foundation or holding structure","Keeps your assets protected and in order if you have to leave fast."]];
   $("gapRows").innerHTML = rows.map(([k, n, w]) => `<div class="gap"><span>${n}<small>${w}</small></span><span class="tag ${S[k] ? "yes" : "bad"}">${S[k] ? "In place" : "Missing"}</span></div>`).join("");
-  const asides = [];
-  const forgot = ["second","residency","bank"].filter(k => owns(k) && !has(k)).map(k => byId[k].name.toLowerCase());
-  if (forgot.length) asides.push(`You have a ${forgot.join(" and a ")}, but left ${forgot.length > 1 ? "them" : "it"} at home. Under pressure, it happens.`);
-  const saved = ITEMS.filter(i => i.heart && has(i.id)).map(i => i.name.toLowerCase());
-  if (saved.length) asides.push(`You saved the ${saved.join(" and the ")}. Some things don’t show up in a score.`);
-  $("aside").hidden = !asides.length; $("aside").textContent = asides.join(" ");
   const REPORT_LINES = {
     second:"Second passport options that fit your situation, with timelines and starting costs",
     residency:"Where you could secure residency in another country, and how long it takes",
