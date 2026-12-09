@@ -358,19 +358,21 @@ section[hidden],[hidden]{display:none!important}
       </form>
       <div class="rdone" id="rDone" hidden></div>
     </div>
+    <div class="cta" style="margin-bottom:18px">
+      <h3 class="display">Talk to us while things are calm</h3>
+      <p>A 30-minute session on your available back-ups: tax residency, bank accounts, second passport, residency and property, and what’s missing.</p>
+      <a class="btn btn-primary" id="bookBtn" href="#" target="_blank" rel="noopener">Book your 30-minute session</a>
+    </div>
+    <div class="story">
+      <div class="avatar" aria-hidden="true"></div>
+      <blockquote>“Feeling stressed? So was I, and I do this for a living. You don’t have to make these decisions alone. Talk to us while things are calm.”<cite>Jeremy Savory, CEO</cite></blockquote>
+    </div>
     <div class="split">
       <div><p class="h">What your bag did</p><p id="bagLine"></p></div>
       <div><p class="h">What your setup did</p><p id="setupLine"></p></div>
     </div>
     <p class="aside" id="aside" hidden></p>
-    <div class="story">
-      <div class="avatar" aria-hidden="true"></div>
-      <blockquote>“Feeling stressed? So was I, and I do this for a living. You don’t have to make these decisions alone. Talk to us while things are calm.”<cite>Jeremy Savory, CEO</cite></blockquote>
-    </div>
     <div class="cta">
-      <h3 class="display">Talk to us while things are calm</h3>
-      <p>A 30-minute session on your available back-ups: tax residency, bank accounts, second passport, residency and property, and what’s missing.</p>
-      <a class="btn btn-primary" id="bookBtn" href="#" target="_blank" rel="noopener">Book your 30-minute session</a>
       <button class="btn btn-ghost" id="shareBtn">Share the game</button>
       <button class="btn btn-ghost" id="againBtn">Play again</button>
     </div>
@@ -846,7 +848,7 @@ $("reportForm").onsubmit = e => {
   console.log("Report sign-up (not sent yet):", p);
   $("reportForm").hidden = true;
   const d = $("rDone"); d.hidden = false;
-  d.innerHTML = `<b>Thanks, ${p.firstname.replace(/[<>&"]/g, "")}.</b> Personal reports are launching soon, and we’ll be in touch. In the meantime, you can book a 30-minute session below.`;
+  d.innerHTML = `<b>Thanks, ${p.firstname.replace(/[<>&"]/g, "")}.</b> Personal reports are launching soon, and we’ll be in touch. In the meantime, you can book a 30-minute session just below.`;
 };
 $("shareBtn").onclick = async () => {
   const text = "Could you leave tonight? A five-minute game: 45 seconds to pack one bag, then three crises.";
