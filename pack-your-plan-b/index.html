@@ -241,6 +241,7 @@ section[hidden],[hidden]{display:none!important}
 .report .consent{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13.5px;color:var(--muted)}
 .report .consent input{margin-top:3px}
 .rerr{margin:0;color:var(--alert);font-size:14px;font-weight:600}
+.rnote{margin:8px 0 0;font-size:13px;color:var(--muted);text-align:center}
 .rdone{font-size:15px}
 .rdone b{font-weight:700}
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;max-width:min(90vw,26rem);text-align:center;z-index:20}
@@ -367,15 +368,8 @@ section[hidden],[hidden]{display:none!important}
       <h3 class="display" id="reportTitle">Get your Plan B report</h3>
       <p class="rlead">Based on your answers, we’ll send you:</p>
       <ul class="rlist" id="reportList"></ul>
-      <form id="reportForm" novalidate>
-        <label>First name<input type="text" id="rName" autocomplete="given-name" required></label>
-        <label>Email<input type="email" id="rEmail" autocomplete="email" required></label>
-        <label>WhatsApp (optional)<input type="tel" id="rPhone" autocomplete="tel"></label>
-        <label class="consent"><input type="checkbox" id="rConsent"> I agree to Millionaire Migrants contacting me about my report.</label>
-        <p class="rerr" id="rErr" hidden></p>
-        <button class="btn btn-primary" type="submit">Send me my report</button>
-      </form>
-      <div class="rdone" id="rDone" hidden></div>
+      <a class="btn btn-primary" id="reportBtn" href="#" target="_blank" rel="noopener">Get my free report</a>
+      <p class="rnote">Opens a short form. Your game results are already filled in.</p>
     </div>
     <div class="cta" style="margin-bottom:18px">
       <h3 class="display">Talk to us while things are calm</h3>
@@ -829,7 +823,7 @@ function showResult(){
   lines.push("A clear next step for your situation");
   $("reportList").innerHTML = lines.map(l => `<li>${l}</li>`).join("");
   $("reportTitle").textContent = missing.length ? `What to do about your ${missing.length} gap${missing.length > 1 ? "s" : ""}` : "Stress-test your Plan B";
-  $("reportForm").hidden = false; $("reportForm").reset(); $("rDone").hidden = true; $("rErr").hidden = true;
+
 }
 
 /* ===== Wiring ===== */
@@ -851,42 +845,31 @@ function bookingUrl(){
     has_children: yn(S.kids), game_result: ($("verdictTitle").textContent || "").replace(/\.$/, ""),
     crises_covered: `${coveredN || 0} of 3`, missing_items: missing.length ? missing.join(", ") : "None", source: "Pack Your Plan B game"
   };
-  const n = $("rName").value.trim(), e = $("rEmail").value.trim(), ph = $("rPhone").value.trim();
-  if (n) q["name[first]"] = n;
-  if (e) q.email = e;
-  if (ph) q["phoneNumber[phone]"] = ph;
   return BOOK_URL + "?" + Object.entries(q).map(([k, v]) => encodeURIComponent(k).replace(/%5B/g, "[").replace(/%5D/g, "]") + "=" + encodeURIComponent(v)).join("&");
 }
 $("bookBtn").href = BOOK_URL;
 $("bookBtn").addEventListener("click", () => { $("bookBtn").href = bookingUrl(); });
 
-/* ===== Report sign-up =====
-   Not connected yet. To connect to HubSpot, send reportPayload() from the submit handler below.
-   It holds the contact details plus the player's answers, bag and result for the sales team. */
-function reportPayload(){
-  return {
-    firstname: $("rName").value.trim(), email: $("rEmail").value.trim(), phone: $("rPhone").value.trim(),
-    consent: $("rConsent").checked,
-    has_second_passport: !!S.second, has_second_residency: !!S.residency, residency_employer_sponsored: !!S.sponsored,
-    money_in_multiple_countries: !!S.bank, has_trust_or_holding: !!S.trust, investments_diversified: !!S.property, has_children: !!S.kids,
-    result: $("verdictTitle").textContent, crises_covered: coveredN,
-    packed: packed.join(", "), source: "Pack Your Plan B game"
+/* ===== Report: open the Jotform report form with the game results pre-filled =====
+   Jotform turns these hidden fields into the personal report (only the missing items) and syncs the contact to HubSpot. */
+const REPORT_URL = "https://form.jotform.com/263422688635062";
+function reportUrl(){
+  const yn = v => v ? "Yes" : "No";
+  const NAMES = {second:"Second passport", residency:"Residency in another country", bank:"Money in more than one country", property:"Backup investment", trust:"Trust or holding structure"};
+  const missing = Object.keys(NAMES).filter(k => !S[k]).map(k => NAMES[k]);
+  const q = {
+    missing_second_passport: yn(!S.second), missing_residency: yn(!S.residency), missing_money_abroad: yn(!S.bank),
+    missing_backup_investment: yn(!S.property), missing_trust: yn(!S.trust), has_children: yn(S.kids),
+    game_result: ($("verdictTitle").textContent || "").replace(/\.$/, ""), crises_covered: `${coveredN || 0} of 3`,
+    missing_items: missing.length ? missing.join(", ") : "None", source: "Pack Your Plan B game"
   };
+  /* Jotform field keys (unique names) for each hidden field */
+  const KEYS = {missing_second_passport:"q6_textbox4", missing_residency:"q7_textbox5", missing_money_abroad:"q8_textbox6",
+    missing_backup_investment:"q9_textbox7", missing_trust:"q10_textbox8", has_children:"q11_textbox9", game_result:"q12_textbox10",
+    crises_covered:"q13_textbox11", missing_items:"q14_textbox12", source:"q15_textbox13"};
+  return REPORT_URL + "?" + Object.entries(q).map(([k, v]) => (KEYS[k] || k) + "=" + encodeURIComponent(v)).join("&");
 }
-$("reportForm").onsubmit = e => {
-  e.preventDefault();
-  const err = $("rErr"), p = reportPayload();
-  let msg = "";
-  if (!p.firstname) msg = "Please add your first name.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) msg = "Please add a valid email address.";
-  else if (!p.consent) msg = "Please tick the box so we can send you the report.";
-  err.textContent = msg; err.hidden = !msg;
-  if (msg) return;
-  console.log("Report sign-up (not sent yet):", p);
-  $("reportForm").hidden = true;
-  const d = $("rDone"); d.hidden = false;
-  d.innerHTML = `<b>Thanks, ${p.firstname.replace(/[<>&"]/g, "")}.</b> Personal reports are launching soon, and we’ll be in touch. In the meantime, you can book a 30-minute session just below.`;
-};
+$("reportBtn").addEventListener("click", () => { $("reportBtn").href = reportUrl(); });
 $("shareBtn").onclick = async () => {
   const text = "Could you leave tonight? A five-minute game: 45 seconds to pack one bag, then three crises.";
   try { if (navigator.share) await navigator.share({title:"Pack Your Plan B", text, url:location.href}); else { await navigator.clipboard.writeText(`${text} ${location.href}`); toast("Link copied."); } } catch(e){}
