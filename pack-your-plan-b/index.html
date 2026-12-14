@@ -842,6 +842,9 @@ function bookingUrl(){
 }
 $("bookBtn").href = BOOK_URL;
 
+/* Website page that shows the personal report. Set this once the page exists. */
+const REPORT_PAGE_URL = "";
+
 /* ===== Report form =====
    No backend is attached here. On submit the game builds window.reportPayload (contact details plus all game answers)
    and fires a "pyp:report" event on document, so the website can send it to its own form/CRM. */
@@ -862,11 +865,16 @@ $("reportForm").addEventListener("submit", e => {
   const err = !$("rpName").value.trim() ? "Please enter your full name." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Please enter a valid email." : !$("rpConsent").checked ? "Please tick the box so we can send your report." : "";
   note.hidden = false;
   if (err){ note.textContent = err; note.style.color = "var(--alert)"; return; }
+  note.hidden = true;
   window.reportPayload = buildReportPayload();
   document.dispatchEvent(new CustomEvent("pyp:report", {detail: window.reportPayload}));
-  $("reportForm").hidden = true;
-  note.style.color = "";
-  note.textContent = `Thanks, ${window.reportPayload.full_name.split(" ")[0]}. Your report is on its way to ${email}.`;
+  /* Send the player to the website's report page, with their gaps in the address so the page can show only those sections */
+  if (REPORT_PAGE_URL){
+    const r = window.reportPayload, yn = v => v ? "yes" : "no";
+    const q = {missing_second_passport: yn(r.missing_second_passport), missing_residency: yn(r.missing_residency), missing_money_abroad: yn(r.missing_money_abroad),
+      missing_backup_investment: yn(r.missing_backup_investment), missing_trust: yn(r.missing_trust), has_children: yn(r.has_children), result: r.game_result};
+    location.href = REPORT_PAGE_URL + (REPORT_PAGE_URL.includes("?") ? "&" : "?") + new URLSearchParams(q).toString();
+  }
 });
 
 /* ===== Share: a result card image, sized for Instagram, LinkedIn and WhatsApp ===== */
