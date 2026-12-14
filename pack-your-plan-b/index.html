@@ -368,8 +368,14 @@ section[hidden],[hidden]{display:none!important}
       <h3 class="display" id="reportTitle">Get your Plan B report</h3>
       <p class="rlead">Based on your answers, we’ll send you:</p>
       <ul class="rlist" id="reportList"></ul>
-      <a class="btn btn-primary" id="reportBtn" href="#" target="_blank" rel="noopener">Get my free report</a>
-      <p class="rnote">Opens a short form. Your game results are already filled in.</p>
+      <form id="reportForm" novalidate>
+        <label>Full name<input type="text" id="rpName" autocomplete="name" required></label>
+        <label>Email<input type="email" id="rpEmail" autocomplete="email" required></label>
+        <label>WhatsApp <span>(optional)</span><input type="tel" id="rpPhone" autocomplete="tel"></label>
+        <label class="consent"><input type="checkbox" id="rpConsent" required>I agree to Millionaire Migrants contacting me about my report.</label>
+        <button class="btn btn-primary" type="submit">Get my report</button>
+      </form>
+      <p class="rnote" id="rpNote" hidden></p>
     </div>
     <div class="cta" style="margin-bottom:18px">
       <h3 class="display">Talk to us while things are calm</h3>
@@ -381,7 +387,7 @@ section[hidden],[hidden]{display:none!important}
       <blockquote>“Feeling stressed? So was I, and I do this for a living. You don’t have to make these decisions alone. Talk to us while things are calm.”<cite>Jeremy Savory, CEO</cite></blockquote>
     </div>
     <div class="cta">
-      <button class="btn btn-ghost" id="shareBtn">Share the game</button>
+      <button class="btn btn-ghost" id="shareBtn">Share my result</button>
       <button class="btn btn-ghost" id="againBtn">Play again</button>
     </div>
     <p class="disc">Illustrative scenarios for education only, not legal, tax or investment advice. Precedents are summarised from public reporting.</p>
@@ -392,7 +398,7 @@ section[hidden],[hidden]{display:none!important}
 
 <script>
 /* ===== Settings ===== */
-const BOOK_URL = "https://form.jotform.com/263421608390051";
+const BOOK_URL = "https://www.millionairemigrant.com/services/consultancy";
 const GAME_SECONDS = 45;
 const CAPACITY = 8;
 const DECISION_SECONDS = 20;
@@ -821,7 +827,7 @@ $("sealBtn").onclick = trySeal;
 $("backBtn").onclick = () => { show("pack"); runClock(); };
 $("sealAnyway").onclick = sealed;
 $("againBtn").onclick = startQuiz;
-/* Booking: open the short Jotform with everything the game already knows pre-filled */
+/* Booking goes to the consultancy page on the website. bookingUrl() is kept in case answers should be passed on later. */
 function bookingUrl(){
   const yn = v => v ? "Yes" : "No";
   const NAMES = {second:"Second passport", residency:"Residency in another country", bank:"Money in more than one country", property:"Backup investment", trust:"Trust or holding structure"};
@@ -835,31 +841,87 @@ function bookingUrl(){
   return BOOK_URL + "?" + Object.entries(q).map(([k, v]) => encodeURIComponent(k).replace(/%5B/g, "[").replace(/%5D/g, "]") + "=" + encodeURIComponent(v)).join("&");
 }
 $("bookBtn").href = BOOK_URL;
-$("bookBtn").addEventListener("click", () => { $("bookBtn").href = bookingUrl(); });
 
-/* ===== Report: open the Jotform report form with the game results pre-filled =====
-   Jotform turns these hidden fields into the personal report (only the missing items) and syncs the contact to HubSpot. */
-const REPORT_URL = "https://form.jotform.com/263422688635062";
-function reportUrl(){
-  const yn = v => v ? "Yes" : "No";
+/* ===== Report form =====
+   No backend is attached here. On submit the game builds window.reportPayload (contact details plus all game answers)
+   and fires a "pyp:report" event on document, so the website can send it to its own form/CRM. */
+function buildReportPayload(){
   const NAMES = {second:"Second passport", residency:"Residency in another country", bank:"Money in more than one country", property:"Backup investment", trust:"Trust or holding structure"};
-  const missing = Object.keys(NAMES).filter(k => !S[k]).map(k => NAMES[k]);
-  const q = {
-    missing_second_passport: yn(!S.second), missing_residency: yn(!S.residency), missing_money_abroad: yn(!S.bank),
-    missing_backup_investment: yn(!S.property), missing_trust: yn(!S.trust), has_children: yn(S.kids),
-    game_result: ($("verdictTitle").textContent || "").replace(/\.$/, ""), crises_covered: `${coveredN || 0} of 3`,
-    missing_items: missing.length ? missing.join(", ") : "None", source: "Pack Your Plan B game"
+  const missing = Object.keys(NAMES).filter(k => !S[k]);
+  return {
+    full_name: $("rpName").value.trim(), email: $("rpEmail").value.trim(), whatsapp: $("rpPhone").value.trim(), consent: $("rpConsent").checked,
+    missing_second_passport: !S.second, missing_residency: !S.residency, missing_money_abroad: !S.bank,
+    missing_backup_investment: !S.property, missing_trust: !S.trust, has_children: !!S.kids, residency_employer_sponsored: !!S.sponsored,
+    missing_items: missing.map(k => NAMES[k]), game_result: ($("verdictTitle").textContent || "").replace(/\.$/, ""),
+    crises_covered: coveredN || 0, source: "Pack Your Plan B game"
   };
-  /* Jotform field keys (unique names) for each hidden field */
-  const KEYS = {missing_second_passport:"q6_textbox4", missing_residency:"q7_textbox5", missing_money_abroad:"q8_textbox6",
-    missing_backup_investment:"q9_textbox7", missing_trust:"q10_textbox8", has_children:"q11_textbox9", game_result:"q12_textbox10",
-    crises_covered:"q13_textbox11", missing_items:"q14_textbox12", source:"q15_textbox13"};
-  return REPORT_URL + "?" + Object.entries(q).map(([k, v]) => (KEYS[k] || k) + "=" + encodeURIComponent(v)).join("&");
 }
-$("reportBtn").addEventListener("click", () => { $("reportBtn").href = reportUrl(); });
+$("reportForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const note = $("rpNote"), email = $("rpEmail").value.trim();
+  const err = !$("rpName").value.trim() ? "Please enter your full name." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Please enter a valid email." : !$("rpConsent").checked ? "Please tick the box so we can send your report." : "";
+  note.hidden = false;
+  if (err){ note.textContent = err; note.style.color = "var(--alert)"; return; }
+  window.reportPayload = buildReportPayload();
+  document.dispatchEvent(new CustomEvent("pyp:report", {detail: window.reportPayload}));
+  $("reportForm").hidden = true;
+  note.style.color = "";
+  note.textContent = `Thanks, ${window.reportPayload.full_name.split(" ")[0]}. Your report is on its way to ${email}.`;
+});
+
+/* ===== Share: a result card image, sized for Instagram, LinkedIn and WhatsApp ===== */
+const SHARE_URL = "https://www.millionairemigrant.com/pack-your-plan-b";
+async function makeCard(){
+  try { await Promise.all([document.fonts.load("100px Anton"), document.fonts.load("600 40px Inter"), document.fonts.load("400 40px Inter")]); } catch(e){}
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"), GOLD = "#D6B686", INK = "#F2ECE2", MUTED = "#A39A8C";
+  const KEYS = ["second","residency","bank","property","trust"], have = KEYS.filter(k => S[k]).length;
+  const verdict = ($("verdictTitle").textContent || "").replace(/\.$/, "");
+  const vcol = /Well/.test(verdict) ? "#8FC48C" : /Partly/.test(verdict) ? GOLD : "#F05A47";
+  x.fillStyle = "#0E0D0C"; x.fillRect(0, 0, W, H);
+  const g = x.createRadialGradient(W, 0, 50, W, 0, 900); g.addColorStop(0, "rgba(214,182,134,.18)"); g.addColorStop(1, "rgba(214,182,134,0)");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const logo = document.querySelector(".top .logo");
+  if (logo && logo.complete) x.drawImage(logo, 80, 80, 58, 60);
+  x.fillStyle = INK; x.font = "600 26px Inter"; x.textBaseline = "middle";
+  x.fillText("MILLIONAIRE MIGRANTS", 160, 112);
+  x.textBaseline = "alphabetic";
+  x.fillStyle = GOLD; x.font = "700 30px Inter"; x.fillText("MY PLAN B RESULT", 80, 260);
+  x.fillStyle = vcol; x.font = "150px Anton";
+  const words = verdict.toUpperCase(); let line = "", lines = [];
+  for (const w of words.split(" ")){ const t = line ? line + " " + w : w; if (x.measureText(t).width > W - 160 && line){ lines.push(line); line = w; } else line = t; }
+  lines.push(line); lines.forEach((l, i) => x.fillText(l, 80, 410 + i * 150));
+  let y = 410 + (lines.length - 1) * 150 + 110;
+  x.fillStyle = INK; x.font = "64px Anton"; x.fillText(`${have} OF 5 BACK-UPS IN PLACE`, 80, y);
+  x.fillStyle = MUTED; x.font = "400 30px Inter"; x.fillText(`Covered in ${coveredN || 0} of 3 crises`, 80, y + 56);
+  y += 130;
+  const NAMES = {second:"Second passport", residency:"Residency abroad", bank:"Money in another country", property:"Backup investment", trust:"Trust or holding structure"};
+  KEYS.forEach(k => {
+    x.strokeStyle = "rgba(242,236,226,.14)"; x.lineWidth = 2; x.beginPath(); x.moveTo(80, y); x.lineTo(W - 80, y); x.stroke();
+    x.fillStyle = INK; x.font = "500 36px Inter"; x.fillText(NAMES[k], 80, y + 62);
+    x.fillStyle = S[k] ? "#8FC48C" : "#F05A47"; x.font = "700 30px Inter"; x.textAlign = "right";
+    x.fillText(S[k] ? "IN PLACE" : "MISSING", W - 80, y + 62); x.textAlign = "left";
+    y += 96;
+  });
+  x.fillStyle = GOLD; x.fillRect(0, H - 190, W, 190);
+  x.fillStyle = "#16130F"; x.font = "64px Anton"; x.fillText("COULD YOU LEAVE TONIGHT?", 80, H - 104);
+  x.font = "600 30px Inter"; x.fillText("Play: millionairemigrant.com/pack-your-plan-b", 80, H - 52);
+  return new Promise(r => c.toBlob(r, "image/png"));
+}
 $("shareBtn").onclick = async () => {
-  const text = "Could you leave tonight? A five-minute game: 45 seconds to pack one bag, then three crises.";
-  try { if (navigator.share) await navigator.share({title:"Pack Your Plan B", text, url:location.href}); else { await navigator.clipboard.writeText(`${text} ${location.href}`); toast("Link copied."); } } catch(e){}
+  const btn = $("shareBtn"); btn.disabled = true;
+  const text = `My Plan B result: ${($("verdictTitle").textContent || "").replace(/\.$/, "")}. Could you leave tonight? Play here: ${SHARE_URL}`;
+  try {
+    const blob = await makeCard(), file = new File([blob], "my-plan-b-result.png", {type: "image/png"});
+    if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], text}); }
+    else {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      try { await navigator.clipboard.writeText(text); } catch(e){}
+      toast("Image saved, and caption copied. Post it on LinkedIn, Instagram or WhatsApp.");
+    }
+  } catch(e){}
+  btn.disabled = false;
 };
 </script>
 </body>
