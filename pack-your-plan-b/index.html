@@ -222,9 +222,9 @@ section[hidden],[hidden]{display:none!important}
 .cta p{margin:0 0 16px;color:var(--muted)}
 .disc{font-size:12px;color:var(--muted);margin:22px 0 0}
 
-.flash{position:fixed;inset:0;z-index:30;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.flash{position:fixed;left:16px;right:16px;top:50%;max-width:560px;margin:0 auto;min-height:240px;transform:translateY(-50%);border-radius:18px;z-index:30;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .flash.on{opacity:1;pointer-events:auto}
-.flash span{font-size:clamp(64px,20vw,140px);color:#fff;transform:scale(1.4) rotate(-3deg);transition:transform .4s cubic-bezier(.2,.8,.2,1);text-align:center;padding:0 16px}
+.flash span{font-size:clamp(52px,15vw,96px);color:#fff;transform:scale(1.4) rotate(-3deg);transition:transform .4s cubic-bezier(.2,.8,.2,1);text-align:center;padding:0 16px}
 .flash.on span{transform:scale(1) rotate(-3deg)}
 .flash.fail{background:var(--alert)} .flash.ok{background:var(--good)} .flash.barely{background:#CBA978} .flash.barely span{color:#16130F}
 .step{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
@@ -414,11 +414,7 @@ const ITEMS = [
   {id:"keys", cat:0, w:1, owned:"home", name:"Keys to your home abroad"},
   {id:"passport", cat:1, w:1, name:"Your passport"},
   {id:"birth", cat:1, w:1, name:"Apostilled birth certificates"},
-  {id:"police", cat:1, w:1, name:"Police clearance certificate"},
-  {id:"marriage", cat:1, w:1, name:"Marriage certificate"},
   {id:"school", cat:1, w:1, kids:true, name:"Kids’ school records"},
-  {id:"statements", cat:1, w:1, name:"Recent bank statements"},
-  {id:"usb", cat:1, w:1, name:"Encrypted USB with document copies"},
   {id:"deeds", cat:1, w:1, name:"Original property title deeds", quip:"You can’t sell a house from a departure lounge."},
   {id:"usd", cat:2, w:1, name:"Cash in USD and EUR"},
   {id:"local", cat:2, w:1, name:"Cash in local currency", quip:"Sure about that?"},
@@ -429,10 +425,8 @@ const ITEMS = [
   {id:"gold", cat:2, w:3, name:"1kg gold bar", quip:"3 units. A heavy choice, literally."},
   {id:"handbag", cat:2, w:2, name:"Designer handbag", quip:"Bold."},
   {id:"phone", cat:3, w:1, name:"Phone with 2 SIMs"},
-  {id:"powerbank", cat:3, w:1, name:"Power bank and chargers"},
   {id:"laptop", cat:3, w:2, name:"Laptop"},
   {id:"carkeys", cat:3, w:1, name:"Car keys"},
-  {id:"meds", cat:3, w:1, name:"Prescription medication"},
   {id:"photos", cat:3, w:2, heart:true, name:"Family photo albums"}
 ];
 const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
@@ -443,12 +437,12 @@ const CRISES = [
   {time:"DAY 1 · 02:14", head:"Regional airspace closed", body:"Airlines suspend all departures. Foreign governments begin evacuating their own nationals.",
    prec:"Sudan, April 2023. Evacuation flights prioritised citizens of the countries sending them.",
    exposed:"With one passport, only one government might come for you.",
-   helps:{passport:1, usd:1, phone:1, powerbank:1, cards:1},
+   helps:{passport:1, usd:1, phone:1, cards:1},
    cover:["second"], physical:true, coveredLine:"A second government can bring you out.", why:"Dual nationals had a second government arranging their way out."},
   {time:"DAY 3", head:"Banks restrict withdrawals", body:"Daily limits imposed overnight. Transfers abroad suspended. Queues outside every branch.",
    prec:"Lebanon, 2019. Depositors were locked out of their savings for years.",
    exposed:"All your money sits in one bank, in one banking system.",
-   helps:{usd:1, gold:1, rolex:1, ring:1, crypto:1, statements:1},
+   helps:{usd:1, gold:1, rolex:1, ring:1, crypto:1},
    cover:["bank"], coveredLine:"Your money abroad isn’t affected.", why:"An account in another country keeps your life running."},
   {time:"DAY 5", head:"Large deposits seized", body:"In a bank rescue, deposits above the guaranteed limit are converted into bank shares.",
    prec:"Cyprus, 2013. Uninsured deposits above €100,000 took heavy losses.",
@@ -458,12 +452,12 @@ const CRISES = [
   {time:"DAY 7", head:"Your sponsor cancels your visa", body:"The company restructures. Residency cancelled. Thirty days to leave.",
    prec:"Employer-sponsored residency works this way in many countries.",
    exposed:"Your right to live here depends on one employer.",
-   helps:{passport:1, birth:1, police:1, marriage:1, statements:1, laptop:1},
+   helps:{passport:1, birth:1, laptop:1},
    cover:["residency","second"], needs:"sponsored", coveredLine:"You already have somewhere else to live.", why:"A residency that doesn’t depend on an employer."},
   {time:"DAY 9", head:"Your child ages out of sponsorship", body:"Your eldest turns 18. Their residency ends with their birthday. Thirty days to find a new visa.",
    prec:"Dependent visas for adult children often end at 18 or 21.",
    exposed:"Your child’s right to stay depends entirely on your sponsorship.",
-   helps:{birth:1, police:1, school:1, passport:1, usb:1},
+   helps:{birth:1, school:1, passport:1},
    cover:["residency","second"], needs:"kids", coveredLine:"Your family has somewhere else to live.", why:"A family residency elsewhere that covers adult children."},
   {time:"DAY 11", head:"Currency loses 40% in a week", body:"The local currency slides against the dollar. Prices double by the weekend. Savings don’t.",
    prec:"Lebanon. The pound lost more than 90% of its value after 2019.",
@@ -479,11 +473,11 @@ const CRISES = [
   {time:"DAY 14", head:"Roads only. Border queues: 3 days", body:"Land crossings stay open. Lines stretch for kilometres. You carry what you can carry.",
    prec:"Ukraine, 2022. Queues at western borders stretched for days.",
    exposed:"You can only go where your one passport lets you.",
-   helps:{passport:1, carkeys:1, usd:1, phone:1, powerbank:1, meds:1, rolex:1},
+   helps:{passport:1, carkeys:1, usd:1, phone:1, rolex:1},
    cover:["second","residency"], physical:true, coveredLine:"You have somewhere to go on the other side.", why:"A second passport or residency gives you somewhere to go."}
 ];
 
-const LOOK = {passport:"Still on the desk.", carkeys:"On the kitchen counter.", phone:"Charging by the bed.", laptop:"Your whole work life is on it.", gold:"Heavy, but it’s gold.", handbag:"You paid a lot for it.", ring:"It’s been in the family for generations.", photos:"You can’t replace them.", second:"In the drawer.", residency:"In the drawer.", bank:"In your other wallet.", usd:"Still in the safe.", meds:"In the bathroom cabinet.", birth:"In the filing cabinet.", statements:"In the filing cabinet."};
+const LOOK = {passport:"Still on the desk.", carkeys:"On the kitchen counter.", phone:"Charging by the bed.", laptop:"Your whole work life is on it.", gold:"Heavy, but it’s gold.", handbag:"You paid a lot for it.", ring:"It’s been in the family for generations.", photos:"You can’t replace them.", second:"In the drawer.", residency:"In the drawer.", bank:"In your other wallet.", usd:"Still in the safe.", birth:"In the filing cabinet.", statements:"In the filing cabinet."};
 
 /* Crisis images: paste an image URL (or data URI) for each key. Empty = no image. */
 const IMAGES = {airspace:"media/airspace.mp4", banks:"media/banks.mp4", seized:"media/seized.mp4", visa:"media/visa.mp4", child:"media/child.mp4", currency:"media/currency.mp4", crypto:"media/crypto.mp4", border:"media/border.mp4"};
@@ -705,6 +699,7 @@ function showVerdict(){
     if (done) return; done = true;
     rTimers.forEach(clearTimeout); rTimers = [];
     fl.classList.remove("on");
+    setTimeout(() => { if (!fl.classList.contains("on")) fl.className = "flash"; }, 300);
     $("phase1").hidden = true;
     window.scrollTo({top:0});
     later.forEach((el, i) => rTimers.push(setTimeout(() => el.classList.add("show"), reduced ? 0 : 200 + i * 450)));
