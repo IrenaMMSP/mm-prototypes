@@ -903,8 +903,30 @@ $("reportForm").addEventListener("submit", e => {
   note.hidden = true;
   window.reportPayload = buildReportPayload();
   document.dispatchEvent(new CustomEvent("pyp:report", {detail: window.reportPayload}));
+  sendToJotform(window.reportPayload);
   openReport(window.reportPayload.report_id, true);
 });
+
+/* ===== Jotform: send the report form details in the background =====
+   Form "Get my report". Field names come from the live Jotform; if a question is added or renamed there, update them here. */
+const JOTFORM_ID = "263482988072066";
+function sendToJotform(r){
+  const [first, ...rest] = r.full_name.split(/\s+/);
+  const body = new URLSearchParams({
+    formID: JOTFORM_ID,
+    "q2_q2_fullname0[first]": first || "",
+    "q2_q2_fullname0[last]": rest.join(" "),
+    "q3_q3_email1": r.email,
+    "q4_q4_phone2[full]": r.whatsapp,
+    "q5_q5_widget_TermsAndConditions3": r.consent ? "Accepted" : "",
+    simple_spc: JOTFORM_ID + "-" + JOTFORM_ID,
+    website: ""
+  });
+  try {
+    fetch("https://submit.jotform.com/submit/" + JOTFORM_ID, {method: "POST", mode: "no-cors", keepalive: true,
+      headers: {"Content-Type": "application/x-www-form-urlencoded"}, body});
+  } catch(e){}
+}
 
 /* ===== Report view (?report=ID) ===== */
 let pdfjsReady;
