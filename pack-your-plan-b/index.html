@@ -227,7 +227,15 @@ section[hidden],[hidden]{display:none!important}
 .flash span{font-size:clamp(56px,19vw,96px);border:8px solid currentColor;border-radius:14px;padding:6px 22px;background:rgba(243,236,224,.9);box-shadow:0 12px 40px rgba(0,0,0,.25);transform:scale(1.4) rotate(-3deg);transition:transform .4s cubic-bezier(.2,.8,.2,1);text-align:center;padding:0 16px}
 .flash.on span{transform:scale(1) rotate(-3deg)}
 .flash.fail span{color:#B8291D} .flash.ok span{color:#2F6B3B} .flash.barely span{color:#8A6A2E}
-main{transition:filter .2s} body.stamping main{filter:blur(2px) brightness(.88)}
+main{transition:filter .2s}
+.rv-title{font-size:38px;margin:0 0 10px}
+.rv-lead{color:var(--muted);margin:0 0 16px}
+.rv-actions{display:grid;gap:10px;margin:18px 0 6px}
+.rv-pages{margin:22px 0;display:grid;gap:12px}
+.rv-pages canvas,.rv-pages img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.rv-loading{color:var(--muted);text-align:center;padding:40px 0}
+.rv-cta{border:1.5px solid var(--gold);border-radius:16px;padding:18px 16px;display:grid;gap:10px}
+.rv-cta h3{margin:0;font-size:30px}.rv-cta p{margin:0} body.stamping main{filter:blur(2px) brightness(.88)}
 .step{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .step.show{opacity:1;transform:none}
 .report{border:1.5px solid var(--gold);border-radius:16px;padding:18px 16px;margin-bottom:18px}
@@ -393,6 +401,29 @@ main{transition:filter .2s} body.stamping main{filter:blur(2px) brightness(.88)}
     </div>
     <p class="disc">Illustrative scenarios for education only, not legal, tax or investment advice. Precedents are summarised from public reporting.</p>
   </section>
+
+  <!-- REPORT VIEW: opened with ?report=ID -->
+  <section id="reportView" hidden>
+    <p class="kicker">Your Plan B report</p>
+    <h2 class="display rv-title" id="rvTitle"></h2>
+    <p class="rv-lead" id="rvLead"></p>
+    <div id="rvRows"></div>
+    <div class="rv-actions">
+      <a class="btn btn-primary" id="rvDownload" href="#" download>Download PDF</a>
+      <a class="btn btn-ghost" id="rvBookTop" href="#" target="_blank" rel="noopener">Book your 30-minute session</a>
+      <button class="btn btn-ghost" id="rvCopy">Copy link to this report</button>
+    </div>
+    <p class="rnote">Save this page's link to come back to your report any time.</p>
+    <div class="rv-pages" id="rvPages"><p class="rv-loading">Loading your report…</p></div>
+    <div class="cta rv-cta">
+      <h3 class="display">Turn this report into a plan</h3>
+      <p>A 30-minute session on your back-ups: tax residency, bank accounts, second passport, residency and property, and what to do first.</p>
+      <a class="btn btn-primary" id="rvBook" href="#" target="_blank" rel="noopener">Book your 30-minute session</a>
+      <a class="btn btn-ghost" id="rvPlay" href="#">Play the game again</a>
+    </div>
+    <p class="disc">General information, not legal, tax or investment advice.</p>
+  </section>
+  </section>
 </main>
 <div class="flash" id="flash"><span class="display" id="flashWord"></span></div>
 <div class="toast" id="toast" role="status"></div>
@@ -517,7 +548,7 @@ const has = id => packed.includes(id);
 const shelfItems = () => ITEMS.filter(i => (!i.owned || owns(i.owned)) && (!i.kids || S.kids));
 
 function show(id){
-  ["intro","quiz","ready","pack","lastlook","interlude","crisis","escape","result"].forEach(s => $(s).hidden = s !== id);
+  ["intro","quiz","ready","pack","lastlook","interlude","crisis","escape","result","reportView"].forEach(s => $(s).hidden = s !== id);
   window.scrollTo({top:0});
 }
 let toastT;
@@ -838,8 +869,16 @@ function bookingUrl(){
 }
 $("bookBtn").href = BOOK_URL;
 
-/* Website page that shows the personal report. Set this once the page exists. */
-const REPORT_PAGE_URL = "";
+/* ===== Report IDs =====
+   Each combination of missing items has its own report. The ID lists the missing items in this order:
+   P = second passport, R = residency, M = money abroad, I = backup investment, T = trust or holding structure.
+   Example: missing passport and trust = "PT". Nothing missing = "OK" (no PDF; a short "in place" page). */
+const REPORT_DIR = "reports/";
+const REPORT_ORDER = [["P","second"],["R","residency"],["M","bank"],["I","property"],["T","trust"]];
+const REPORT_NAMES = {P:"A second passport", R:"Residency in another country", M:"Money held in more than one country", I:"A backup investment", T:"A trust, foundation or holding structure"};
+function reportId(ans){ return REPORT_ORDER.filter(([, k]) => !ans[k]).map(([l]) => l).join("") || "OK"; }
+function validReportId(id){ return id === "OK" || /^P?R?M?I?T?$/.test(id) && id.length > 0; }
+function reportPdf(id){ return REPORT_DIR + "Plan_B_Report_" + id + ".pdf"; }
 
 /* ===== Report form =====
    No backend is attached here. On submit the game builds window.reportPayload (contact details plus all game answers)
@@ -852,7 +891,7 @@ function buildReportPayload(){
     missing_second_passport: !S.second, missing_residency: !S.residency, missing_money_abroad: !S.bank,
     missing_backup_investment: !S.property, missing_trust: !S.trust, has_children: !!S.kids, residency_employer_sponsored: !!S.sponsored,
     missing_items: missing.map(k => NAMES[k]), game_result: ($("verdictTitle").textContent || "").replace(/\.$/, ""),
-    crises_covered: coveredN || 0, source: "Pack Your Plan B game"
+    crises_covered: coveredN || 0, report_id: reportId(S), source: "Pack Your Plan B game"
   };
 }
 $("reportForm").addEventListener("submit", e => {
@@ -864,14 +903,72 @@ $("reportForm").addEventListener("submit", e => {
   note.hidden = true;
   window.reportPayload = buildReportPayload();
   document.dispatchEvent(new CustomEvent("pyp:report", {detail: window.reportPayload}));
-  /* Send the player to the website's report page, with their gaps in the address so the page can show only those sections */
-  if (REPORT_PAGE_URL){
-    const r = window.reportPayload, yn = v => v ? "yes" : "no";
-    const q = {missing_second_passport: yn(r.missing_second_passport), missing_residency: yn(r.missing_residency), missing_money_abroad: yn(r.missing_money_abroad),
-      missing_backup_investment: yn(r.missing_backup_investment), missing_trust: yn(r.missing_trust), has_children: yn(r.has_children), result: r.game_result};
-    location.href = REPORT_PAGE_URL + (REPORT_PAGE_URL.includes("?") ? "&" : "?") + new URLSearchParams(q).toString();
-  }
+  openReport(window.reportPayload.report_id, true);
 });
+
+/* ===== Report view (?report=ID) ===== */
+let pdfjsReady;
+function loadPdfJs(){
+  if (!pdfjsReady) pdfjsReady = new Promise((res, rej) => {
+    const sc = document.createElement("script");
+    sc.src = "lib/pdf.min.js";
+    sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "lib/pdf.worker.min.js"; res(window.pdfjsLib); };
+    sc.onerror = rej; document.head.appendChild(sc);
+  });
+  return pdfjsReady;
+}
+async function renderPdf(url){
+  const box = $("rvPages");
+  try {
+    const lib = await loadPdfJs(), pdf = await lib.getDocument(url).promise;
+    box.innerHTML = "";
+    const width = Math.min(box.clientWidth || 360, 720), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (let n = 1; n <= pdf.numPages; n++){
+      const page = await pdf.getPage(n), base = page.getViewport({scale: 1});
+      const vp = page.getViewport({scale: width / base.width * dpr});
+      const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height; box.appendChild(c);
+      await page.render({canvasContext: c.getContext("2d"), viewport: vp}).promise;
+    }
+  } catch(e){
+    box.innerHTML = `<p class="rv-loading">Your report couldn't be shown here. <a href="${url}" target="_blank" rel="noopener">Open the PDF</a></p>`;
+  }
+}
+function openReport(id, push){
+  if (!validReportId(id)) id = "";
+  if (push){ const u = new URL(location.href); u.search = ""; u.searchParams.set("report", id || "OK"); history.pushState({report: id}, "", u); }
+  show("reportView");
+  const letters = id && id !== "OK" ? id.split("") : [];
+  $("rvBook").href = BOOK_URL; $("rvBookTop").href = BOOK_URL;
+  const home = new URL(location.href); home.search = ""; $("rvPlay").href = home.pathname;
+  $("rvRows").innerHTML = REPORT_ORDER.map(([l]) => `<div class="gap"><span>${REPORT_NAMES[l]}</span><span class="tag ${letters.includes(l) ? "bad" : "yes"}">${letters.includes(l) ? "Missing" : "In place"}</span></div>`).join("");
+  if (!id){
+    $("rvTitle").textContent = "Report not found";
+    $("rvLead").textContent = "This link doesn't match a report. Play the game to get yours.";
+    $("rvRows").innerHTML = ""; $("rvDownload").hidden = true; $("rvPages").innerHTML = ""; return;
+  }
+  if (id === "OK"){
+    $("rvTitle").textContent = "Your Plan B is in place";
+    $("rvLead").textContent = "You have all five back-ups. Rules change every year, so it's worth checking your setup still holds.";
+    $("rvDownload").hidden = true; $("rvPages").innerHTML = ""; return;
+  }
+  $("rvTitle").textContent = `You're missing ${letters.length} of 5`;
+  $("rvLead").textContent = "Here's what each gap means for you, and the routes people usually take to close it.";
+  const pdf = reportPdf(id);
+  $("rvDownload").hidden = false; $("rvDownload").href = pdf; $("rvDownload").setAttribute("download", `Plan B Report ${id}.pdf`);
+  $("rvPages").innerHTML = '<p class="rv-loading">Loading your report…</p>';
+  renderPdf(pdf);
+}
+$("rvCopy").onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); toast("Link copied. Open it any time to see your report."); }
+  catch(e){ toast("Copy the address from your browser bar to save your report."); }
+};
+function routeFromUrl(){
+  const id = new URLSearchParams(location.search).get("report");
+  if (id !== null) openReport(id.toUpperCase(), false);
+  else if (!$("reportView").hidden) show(typeof S === "object" && S && Object.keys(S).length ? "result" : "intro");
+}
+window.addEventListener("popstate", routeFromUrl);
+routeFromUrl();
 
 /* ===== Share: a result card image, sized for Instagram, LinkedIn and WhatsApp ===== */
 const SHARE_URL = "https://www.millionairemigrant.com/pack-your-plan-b";

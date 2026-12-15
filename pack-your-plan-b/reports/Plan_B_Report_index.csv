@@ -1,0 +1,32 @@
+File code,Missing items (count),Missing items,Passport missing,Residency missing,Money abroad missing,Backup investment missing,Structure missing,PDF file
+I,1,A backup investment,no,no,no,yes,no,Plan_B_Report_I.pdf
+M,1,Money held in more than one country,no,no,yes,no,no,Plan_B_Report_M.pdf
+P,1,A second passport,yes,no,no,no,no,Plan_B_Report_P.pdf
+R,1,Residency in another country,no,yes,no,no,no,Plan_B_Report_R.pdf
+T,1,"A trust, foundation or holding structure",no,no,no,no,yes,Plan_B_Report_T.pdf
+IT,2,"A backup investment; A trust, foundation or holding structure",no,no,no,yes,yes,Plan_B_Report_IT.pdf
+MI,2,Money held in more than one country; A backup investment,no,no,yes,yes,no,Plan_B_Report_MI.pdf
+MT,2,"Money held in more than one country; A trust, foundation or holding structure",no,no,yes,no,yes,Plan_B_Report_MT.pdf
+PI,2,A second passport; A backup investment,yes,no,no,yes,no,Plan_B_Report_PI.pdf
+PM,2,A second passport; Money held in more than one country,yes,no,yes,no,no,Plan_B_Report_PM.pdf
+PR,2,A second passport; Residency in another country,yes,yes,no,no,no,Plan_B_Report_PR.pdf
+PT,2,"A second passport; A trust, foundation or holding structure",yes,no,no,no,yes,Plan_B_Report_PT.pdf
+RI,2,Residency in another country; A backup investment,no,yes,no,yes,no,Plan_B_Report_RI.pdf
+RM,2,Residency in another country; Money held in more than one country,no,yes,yes,no,no,Plan_B_Report_RM.pdf
+RT,2,"Residency in another country; A trust, foundation or holding structure",no,yes,no,no,yes,Plan_B_Report_RT.pdf
+MIT,3,"Money held in more than one country; A backup investment; A trust, foundation or holding structure",no,no,yes,yes,yes,Plan_B_Report_MIT.pdf
+PIT,3,"A second passport; A backup investment; A trust, foundation or holding structure",yes,no,no,yes,yes,Plan_B_Report_PIT.pdf
+PMI,3,A second passport; Money held in more than one country; A backup investment,yes,no,yes,yes,no,Plan_B_Report_PMI.pdf
+PMT,3,"A second passport; Money held in more than one country; A trust, foundation or holding structure",yes,no,yes,no,yes,Plan_B_Report_PMT.pdf
+PRI,3,A second passport; Residency in another country; A backup investment,yes,yes,no,yes,no,Plan_B_Report_PRI.pdf
+PRM,3,A second passport; Residency in another country; Money held in more than one country,yes,yes,yes,no,no,Plan_B_Report_PRM.pdf
+PRT,3,"A second passport; Residency in another country; A trust, foundation or holding structure",yes,yes,no,no,yes,Plan_B_Report_PRT.pdf
+RIT,3,"Residency in another country; A backup investment; A trust, foundation or holding structure",no,yes,no,yes,yes,Plan_B_Report_RIT.pdf
+RMI,3,Residency in another country; Money held in more than one country; A backup investment,no,yes,yes,yes,no,Plan_B_Report_RMI.pdf
+RMT,3,"Residency in another country; Money held in more than one country; A trust, foundation or holding structure",no,yes,yes,no,yes,Plan_B_Report_RMT.pdf
+PMIT,4,"A second passport; Money held in more than one country; A backup investment; A trust, foundation or holding structure",yes,no,yes,yes,yes,Plan_B_Report_PMIT.pdf
+PRIT,4,"A second passport; Residency in another country; A backup investment; A trust, foundation or holding structure",yes,yes,no,yes,yes,Plan_B_Report_PRIT.pdf
+PRMI,4,A second passport; Residency in another country; Money held in more than one country; A backup investment,yes,yes,yes,yes,no,Plan_B_Report_PRMI.pdf
+PRMT,4,"A second passport; Residency in another country; Money held in more than one country; A trust, foundation or holding structure",yes,yes,yes,no,yes,Plan_B_Report_PRMT.pdf
+RMIT,4,"Residency in another country; Money held in more than one country; A backup investment; A trust, foundation or holding structure",no,yes,yes,yes,yes,Plan_B_Report_RMIT.pdf
+PRMIT,5,"A second passport; Residency in another country; Money held in more than one country; A backup investment; A trust, foundation or holding structure",yes,yes,yes,yes,yes,Plan_B_Report_PRMIT.pdf
