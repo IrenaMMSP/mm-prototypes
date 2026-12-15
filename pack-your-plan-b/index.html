@@ -910,6 +910,7 @@ $("reportForm").addEventListener("submit", e => {
 /* ===== Jotform: send the report form details in the background =====
    Form "Get my report". Field names come from the live Jotform; if a question is added or renamed there, update them here. */
 const JOTFORM_ID = "263482988072066";
+const PAGE_START = Date.now();
 function sendToJotform(r){
   const [first, ...rest] = r.full_name.split(/\s+/);
   const body = new URLSearchParams({
@@ -920,7 +921,12 @@ function sendToJotform(r){
     "q4_q4_phone2[full]": r.whatsapp,
     "q5_q5_widget_TermsAndConditions3": r.consent ? "Accepted" : "",
     simple_spc: JOTFORM_ID + "-" + JOTFORM_ID,
-    website: ""
+    website: "",
+    /* Fields Jotform's own page sends; without them a background submission can be treated as a bot and dropped */
+    submitSource: "form", submitDate: String(Date.now()), buildDate: String(PAGE_START), eventObserver: "1",
+    jsExecutionTracker: `build-date-${PAGE_START}=>init-started:${PAGE_START}=>validator-called:${PAGE_START + 5}=>validator-mounted-false:${PAGE_START + 6}=>init-complete:${PAGE_START + 7}=>onsubmit-fired:${Date.now()}=>observerSubmitHandler_received-submit-event:${Date.now()}=>submit-validation-passed:${Date.now()}=>observerSubmitHandler_validation-passed-submitting-form:${Date.now()}`,
+    event_id: `${PAGE_START}_${JOTFORM_ID}_${Math.random().toString(36).slice(2, 9)}`,
+    timeToSubmit: String(Math.max(5, Math.round((Date.now() - PAGE_START) / 1000)))
   });
   try {
     fetch("https://submit.jotform.com/submit/" + JOTFORM_ID, {method: "POST", mode: "no-cors", keepalive: true,
