@@ -378,7 +378,8 @@ main{transition:filter .2s}
       <p class="rlead">Based on your answers, we’ll send you:</p>
       <ul class="rlist" id="reportList"></ul>
       <form id="reportForm" novalidate>
-        <label>Full name<input type="text" id="rpName" autocomplete="name" required></label>
+        <label>First name<input type="text" id="rpFirst" autocomplete="given-name" required></label>
+        <label>Last name<input type="text" id="rpLast" autocomplete="family-name" required></label>
         <label>Email<input type="email" id="rpEmail" autocomplete="email" required></label>
         <label>WhatsApp <span>(optional)</span><input type="tel" id="rpPhone" autocomplete="tel"></label>
         <label class="consent"><input type="checkbox" id="rpConsent" required>I agree to Millionaire Migrants contacting me about my report.</label>
@@ -887,7 +888,8 @@ function buildReportPayload(){
   const NAMES = {second:"Second passport", residency:"Residency in another country", bank:"Money in more than one country", property:"Backup investment", trust:"Trust or holding structure"};
   const missing = Object.keys(NAMES).filter(k => !S[k]);
   return {
-    full_name: $("rpName").value.trim(), email: $("rpEmail").value.trim(), whatsapp: $("rpPhone").value.trim(), consent: $("rpConsent").checked,
+    first_name: $("rpFirst").value.trim(), last_name: $("rpLast").value.trim(),
+    full_name: ($("rpFirst").value.trim() + " " + $("rpLast").value.trim()).trim(), email: $("rpEmail").value.trim(), whatsapp: $("rpPhone").value.trim(), consent: $("rpConsent").checked,
     missing_second_passport: !S.second, missing_residency: !S.residency, missing_money_abroad: !S.bank,
     missing_backup_investment: !S.property, missing_trust: !S.trust, has_children: !!S.kids, residency_employer_sponsored: !!S.sponsored,
     missing_items: missing.map(k => NAMES[k]), game_result: ($("verdictTitle").textContent || "").replace(/\.$/, ""),
@@ -897,7 +899,7 @@ function buildReportPayload(){
 $("reportForm").addEventListener("submit", e => {
   e.preventDefault();
   const note = $("rpNote"), email = $("rpEmail").value.trim();
-  const err = !$("rpName").value.trim() ? "Please enter your full name." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Please enter a valid email." : !$("rpConsent").checked ? "Please tick the box so we can send your report." : "";
+  const err = !$("rpFirst").value.trim() ? "Please enter your first name." : !$("rpLast").value.trim() ? "Please enter your last name." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Please enter a valid email." : !$("rpConsent").checked ? "Please tick the box so we can send your report." : "";
   note.hidden = false;
   if (err){ note.textContent = err; note.style.color = "var(--alert)"; return; }
   note.hidden = true;
@@ -912,11 +914,10 @@ $("reportForm").addEventListener("submit", e => {
 const JOTFORM_ID = "263482988072066";
 const PAGE_START = Date.now();
 function sendToJotform(r){
-  const [first, ...rest] = r.full_name.split(/\s+/);
   const body = new URLSearchParams({
     formID: JOTFORM_ID,
-    "q2_q2_fullname0[first]": first || "",
-    "q2_q2_fullname0[last]": rest.join(" "),
+    "q2_q2_fullname0[first]": r.first_name,
+    "q2_q2_fullname0[last]": r.last_name,
     "q3_q3_email1": r.email,
     "q4_q4_phone2[full]": r.whatsapp,
     "q5_q5_widget_TermsAndConditions3": r.consent ? "Accepted" : "",
