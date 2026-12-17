@@ -2484,10 +2484,29 @@
         $("reportTitle").textContent = missing.length
           ? `What to do about your ${missing.length} gap${missing.length > 1 ? "s" : ""}`
           : "Stress-test your Plan B";
+        track("planb_result", {
+          game_result: ($("verdictTitle").textContent || "").replace(/\.$/, ""),
+          report_id: reportId(S),
+          gaps: missing.length,
+        });
+      }
+
+      /* ===== Tracking =====
+   Game steps go to the site's Google Tag Manager as dataLayer events (no personal details):
+   planb_start (Start clicked), planb_result (result shown), planb_book (a "Book" button clicked).
+   The report sign-up is tracked by the "jotform_submit" event in <head>. */
+      function track(event, params) {
+        try {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push(Object.assign({event}, params || {}));
+        } catch (e) {}
       }
 
       /* ===== Wiring ===== */
-      $("startBtn").onclick = startQuiz;
+      $("startBtn").onclick = () => {
+        track("planb_start");
+        startQuiz();
+      };
       $("qback").onclick = () => {
         if (qi) {
           qi--;
@@ -2542,6 +2561,16 @@
         );
       }
       $("bookBtn").href = BOOK_URL;
+      ["bookBtn", "rvBook", "rvBookTop"].forEach((id) =>
+        $(id).addEventListener("click", () =>
+          track("planb_book", {
+            button: id,
+            report_id:
+              new URLSearchParams(location.search).get("report") ||
+              (S && S.second !== undefined ? reportId(S) : ""),
+          }),
+        ),
+      );
 
       /* ===== Report IDs =====
    Each combination of missing items has its own report. The ID lists the missing items in this order:
@@ -2606,6 +2635,9 @@
           game_result: ($("verdictTitle").textContent || "").replace(/\.$/, ""),
           crises_covered: coveredN || 0,
           report_id: reportId(S),
+          utm_source: UTM.utm_source || "",
+          utm_medium: UTM.utm_medium || "",
+          utm_campaign: UTM.utm_campaign || "",
           source: "Pack Your Plan B game",
         };
       }
@@ -2639,6 +2671,22 @@
    Form "Get my report". Field names come from the live Jotform; if a question is added or renamed there, update them here. */
       const JOTFORM_ID = "263482988072066";
       const PAGE_START = Date.now();
+      /* UTMs from the link the player arrived on. Read once at page load (the report view later replaces the URL),
+   and kept for the browser tab's session so a reload doesn't lose them. */
+      const UTM = (() => {
+        const keys = ["utm_source", "utm_medium", "utm_campaign"],
+          p = new URLSearchParams(location.search),
+          o = {};
+        keys.forEach((k) => {
+          const v = (p.get(k) || "").trim().slice(0, 100);
+          if (v) o[k] = v;
+        });
+        try {
+          if (Object.keys(o).length) sessionStorage.setItem("pyp_utm", JSON.stringify(o));
+          else return JSON.parse(sessionStorage.getItem("pyp_utm") || "{}") || {};
+        } catch (e) {}
+        return o;
+      })();
       function sendToJotform(r) {
         const body = new URLSearchParams({
           formID: JOTFORM_ID,
@@ -2647,6 +2695,11 @@
           q3_q3_email1: r.email,
           "q4_q4_phone2[full]": r.whatsapp,
           q5_q5_widget_TermsAndConditions3: r.consent ? "Accepted" : "",
+          /* Hidden fields (added 17 Dec 2026) */
+          q7_report_id: r.report_id || "",
+          q8_utm_source: r.utm_source || "",
+          q9_utm_medium: r.utm_medium || "",
+          q10_utm_campaign: r.utm_campaign || "",
           simple_spc: JOTFORM_ID + "-" + JOTFORM_ID,
           website: "",
           /* Fields Jotform's own page sends; without them a background submission can be treated as a bot and dropped */
